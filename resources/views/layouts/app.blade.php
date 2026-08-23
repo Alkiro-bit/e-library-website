@@ -1,0 +1,42 @@
+{{-- resources/views/layouts/app.blade.php --}}
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>@yield('title', 'e-LiBraRy')</title>
+
+  {{-- Google Fonts --}}
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&display=swap" rel="stylesheet">
+
+  {{-- Global CSS --}}
+  <link rel="stylesheet" href="{{ asset('css/app.css') }}">
+
+  {{-- Component CSS --}}
+  <link rel="stylesheet" href="{{ asset('css/components/header.css') }}">
+
+  {{-- Livewire --}}
+  @livewireStyles
+
+  {{-- Page-specific CSS --}}
+  @stack('styles')
+
+  {{-- Alpine.js --}}
+  <script defer src="https://cdn.jsdelivr.net/npm/alpinejs@3.x.x/dist/cdn.min.js"></script>
+</head>
+<body>
+
+  {{-- Reusable Header --}}
+  @include('components.header')
+
+  {{-- Page Content --}}
+  <main>
+    @yield('content')
+  </main>
+
+  @stack('scripts')
+
+  @livewireScripts
+</body>
+</html>

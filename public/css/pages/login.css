@@ -1,0 +1,107 @@
+/* public/css/pages/login.css */
+
+.login-page {
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: var(--color-bg);
+  padding: var(--space-lg);
+}
+
+.login-card {
+  width: 100%;
+  max-width: 1200px;
+  background: var(--color-bg);
+  border-radius: var(--radius-lg);
+  box-shadow: 0 12px 48px rgba(0,0,0,0.10);
+  display: flex;
+  overflow: hidden;
+}
+
+.login-left {
+  flex: 55;
+  padding: 56px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+
+.login-logo { width: 210px; }
+
+.login-subtitle {
+  margin-top: var(--space-sm);
+  font-size: var(--text-lg);
+  color: var(--color-muted);
+}
+
+.login-form {
+  margin-top: var(--space-xxl);
+  width: 100%;
+  max-width: 520px;
+}
+
+.form-group {
+  margin-bottom: var(--space-lg);
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-sm);
+}
+.form-group label {
+  font-weight: 600;
+  font-size: var(--text-base);
+  color: var(--color-text);
+}
+.form-group input {
+  height: 52px;
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-md);
+  padding: 0 var(--space-md);
+  font-family: var(--font-base);
+  font-size: var(--text-base);
+  color: var(--color-text);
+  outline: none;
+  transition: border-color 0.15s;
+}
+.form-group input::placeholder { color: var(--color-muted); }
+.form-group input:focus { border-color: var(--color-primary); }
+
+.form-error {
+  color: var(--color-danger);
+  font-size: var(--text-xs);
+  margin-top: var(--space-xs);
+}
+
+.btn-masuk {
+  width: 100%;
+  height: 54px;
+  background: var(--color-primary);
+  color: #fff;
+  border: none;
+  border-radius: var(--radius-md);
+  font-family: var(--font-base);
+  font-size: var(--text-base);
+  cursor: pointer;
+  transition: opacity 0.15s;
+}
+.btn-masuk:hover { opacity: 0.9; }
+
+.login-right {
+  flex: 45;
+  position: relative;
+  overflow: hidden;
+}
+.login-hi {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  object-position: right center;
+}
+
+@media (max-width: 768px) {
+  .login-right { display: none; }
+  .login-card { box-shadow: var(--shadow-card); }
+  .login-left { padding: var(--space-xl); }
+}

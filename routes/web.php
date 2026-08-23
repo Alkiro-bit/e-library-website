@@ -1,7 +1,46 @@
 <?php
 
+// routes/web.php
+
 use Illuminate\Support\Facades\Route;
 
-Route::get('/', function () {
-    return view('login');
+use App\Http\Controllers\Auth\LoginController;
+use App\Http\Controllers\Student\HomeController;
+use App\Http\Controllers\Student\BookController;
+use App\Http\Controllers\Student\LoanController;
+use App\Http\Controllers\Admin\DashboardController;
+use App\Http\Controllers\Admin\BookManagementController;
+use App\Http\Controllers\Admin\RequestController;
+
+// ── Auth ──────────────────────────────────────────────
+Route::get('/login',  [LoginController::class, 'showForm'])->name('login');
+Route::post('/login', [LoginController::class, 'login']);
+Route::post('/logout',[LoginController::class, 'logout'])->name('logout');
+
+// ── Public routes ─────────────────────────────────────
+Route::get('/', [HomeController::class, 'index'])->name('home');
+Route::get('/books',        [BookController::class, 'index'])->name('books.index');
+Route::get('/books/{isbn}', [BookController::class, 'show'])->name('books.show');
+
+// ── Student routes ────────────────────────────────────
+Route::middleware(['auth.role:siswa'])->prefix('')->group(function () {
+    Route::get('/borrow/{isbn}', [LoanController::class, 'create'])->name('loans.create');
+    Route::post('/borrow',   [LoanController::class, 'store'])->name('loans.store');
+    Route::get('/loans',     [LoanController::class, 'index'])->name('loans.index');
+});
+
+// ── Admin routes ──────────────────────────────────────
+Route::middleware(['auth.role:petugas'])->prefix('admin')->name('admin.')->group(function () {
+    Route::get('/dashboard', [DashboardController::class, 'index'])->name('dashboard');
+
+    Route::get('/books',           [BookManagementController::class, 'index'])->name('books.index');
+    Route::get('/books/create',    [BookManagementController::class, 'create'])->name('books.create');
+    Route::post('/books',          [BookManagementController::class, 'store'])->name('books.store');
+    Route::get('/books/{isbn}/edit',[BookManagementController::class, 'edit'])->name('books.edit');
+    Route::put('/books/{isbn}',    [BookManagementController::class, 'update'])->name('books.update');
+    Route::delete('/books/{isbn}', [BookManagementController::class, 'destroy'])->name('books.destroy');
+
+    Route::get('/requests',               [RequestController::class, 'index'])->name('requests.index');
+    Route::patch('/requests/{id}/approve',[RequestController::class, 'approve'])->name('requests.approve');
+    Route::patch('/requests/{id}/reject', [RequestController::class, 'reject'])->name('requests.reject');
 });

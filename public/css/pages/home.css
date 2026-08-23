@@ -1,0 +1,104 @@
+/* public/css/pages/home.css */
+
+/* Background decorative lines */
+.home-bg {
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  overflow: hidden;
+}
+.home-bg__svg {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  opacity: 0.15;
+}
+
+.home-content {
+  position: relative;
+  z-index: 1;
+  padding: var(--space-xl) var(--space-lg);
+}
+
+/* SVG heading placeholder */
+.svg-heading-placeholder { margin-bottom: var(--space-lg); }
+.svg-heading-placeholder img {
+  max-width: 340px;
+  height: 48px;
+  object-fit: contain;
+}
+
+/* Carousel */
+.carousel-wrapper { overflow: hidden; cursor: grab; }
+.carousel-track {
+  display: flex;
+  gap: 20px;
+  padding-left: var(--space-lg);
+  overflow-x: scroll;
+  scrollbar-width: none;
+  scroll-behavior: auto;
+}
+.carousel-track::-webkit-scrollbar { display: none; }
+
+/* Category row */
+.section-category { margin-top: var(--space-xxl); }
+.category-folder-row {
+  display: flex;
+  gap: var(--space-lg);
+  flex-wrap: nowrap;
+  overflow-x: auto;
+  padding-bottom: var(--space-md);
+}
+
+/* Category folder item */
+.category-folder {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  width: 180px;
+  flex-shrink: 0;
+  cursor: pointer;
+  text-decoration: none;
+}
+.category-folder__visual {
+  position: relative;
+  width: 160px;
+  height: 140px;
+}
+.category-folder__bg {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+.category-folder__covers {
+  position: absolute;
+  top: 16px;
+  left: 50%;
+  transform: translateX(-50%);
+  display: flex;
+  gap: 4px;
+}
+.category-folder__cover {
+  width: 44px;
+  height: 66px;
+  border-radius: 4px;
+  object-fit: cover;
+}
+.category-folder__cover--0 { transform: rotate(-8deg) translateY(4px); }
+.category-folder__cover--1 { transform: rotate(0deg); }
+.category-folder__cover--2 { transform: rotate(8deg) translateY(4px); }
+.category-folder:hover .category-folder__cover--0 { transform: rotate(-12deg) translateY(2px); }
+.category-folder:hover .category-folder__cover--2 { transform: rotate(12deg) translateY(2px); }
+
+.category-folder__name {
+  margin-top: 10px;
+  font-size: var(--text-md);
+  font-weight: 400;
+  color: var(--color-text);
+  text-align: center;
+}
+
+@media (max-width: 768px) {
+  .home-content { padding: var(--space-lg) var(--space-md); }
+}

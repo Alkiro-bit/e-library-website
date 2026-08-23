@@ -1,0 +1,51 @@
+/* public/css/pages/admin-dashboard.css */
+
+/* Scaffold layout admin — detail dashboard menyusul saat build halaman Admin Dashboard */
+
+.admin-layout {
+  background: var(--color-surface);
+  min-height: 100vh;
+}
+
+.admin-wrapper {
+  display: flex;
+}
+
+.admin-sidebar {
+  width: 240px;
+  flex-shrink: 0;
+  background: var(--color-bg);
+  border-right: 1px solid var(--color-border);
+  padding: var(--space-lg);
+  min-height: 100vh;
+}
+
+.sidebar-logo {
+  margin-bottom: var(--space-xl);
+}
+
+.sidebar-nav {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-sm);
+}
+
+.sidebar-link {
+  display: block;
+  padding: 10px 14px;
+  border-radius: var(--radius-sm);
+  color: var(--color-muted);
+  font-size: var(--text-md);
+  transition: background 0.15s, color 0.15s;
+}
+.sidebar-link:hover { color: var(--color-text); }
+.sidebar-link.active {
+  background: var(--color-primary);
+  color: #fff;
+  font-weight: 600;
+}
+
+.admin-main {
+  flex: 1;
+  padding: var(--space-xl);
+}
