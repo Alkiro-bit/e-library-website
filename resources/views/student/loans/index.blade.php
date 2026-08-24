@@ -1,7 +1,7 @@
 {{-- resources/views/student/loans/index.blade.php --}}
 @extends('layouts.app')
 
-@section('title', 'Loan Status — e-LiBraRy')
+@section('title', 'Loan Status')
 
 @push('styles')
 <link rel="stylesheet" href="{{ asset('css/pages/loan.css') }}">

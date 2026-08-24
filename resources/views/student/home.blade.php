@@ -1,7 +1,7 @@
 {{-- resources/views/student/home.blade.php --}}
 @extends('layouts.app')
 
-@section('title', 'Home — e-LiBraRy')
+@section('title', 'Home')
 
 @push('styles')
 <link rel="stylesheet" href="{{ asset('css/components/carousel.css') }}">
@@ -61,7 +61,8 @@
 function bookCarousel() {
   return {
     timer: null,
-    speed: 0.5,
+    resumeTimer: null,
+    speed: 0.2,
     init() {
       this.resume();
     },
@@ -72,11 +73,19 @@ function bookCarousel() {
         track.scrollLeft = 0;
       }
     },
-    pause()  { clearInterval(this.timer); },
-    resume() { this.timer = setInterval(() => this.step(), 16); },
+    pause()  {
+      clearInterval(this.timer);
+      clearTimeout(this.resumeTimer);
+    },
+    resume() {
+      clearTimeout(this.resumeTimer);
+      clearInterval(this.timer);
+      this.timer = setInterval(() => this.step(), 16);
+    },
     scrollWheel(event) {
       this.pause();
       this.$refs.track.scrollLeft += event.deltaY || event.deltaX;
+      this.resumeTimer = setTimeout(() => this.resume(), 800);
     },
   }
 }

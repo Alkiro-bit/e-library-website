@@ -1,7 +1,7 @@
 {{-- resources/views/student/books/show.blade.php --}}
 @extends('layouts.app')
 
-@section('title', $book['judul'] . ' — e-LiBraRy')
+@section('title', $book['judul'])
 
 @push('styles')
 <link rel="stylesheet" href="{{ asset('css/pages/book-detail.css') }}">

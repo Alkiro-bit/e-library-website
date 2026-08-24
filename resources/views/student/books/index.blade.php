@@ -1,7 +1,7 @@
 {{-- resources/views/student/books/index.blade.php --}}
 @extends('layouts.app')
 
-@section('title', 'Books — e-LiBraRy')
+@section('title', 'Books')
 
 @push('styles')
 <link rel="stylesheet" href="{{ asset('css/pages/books.css') }}">
@@ -21,3 +21,4 @@
 
 </div>
 @endsection
+    

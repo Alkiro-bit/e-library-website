@@ -1,7 +1,7 @@
 {{-- resources/views/admin/requests/index.blade.php --}}
 @extends('layouts.admin')
 
-@section('title', 'Pengajuan — e-LiBraRy')
+@section('title', 'Pengajuan')
 
 @section('content')
 

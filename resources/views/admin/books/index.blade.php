@@ -1,7 +1,7 @@
 {{-- resources/views/admin/books/index.blade.php --}}
 @extends('layouts.admin')
 
-@section('title', 'Kelola Buku — e-LiBraRy')
+@section('title', 'Kelola Buku')
 
 @section('content')
 

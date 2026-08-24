@@ -1,7 +1,7 @@
 {{-- resources/views/admin/dashboard.blade.php --}}
 @extends('layouts.admin')
 
-@section('title', 'Dashboard — e-LiBraRy')
+@section('title', 'Dashboard')
 
 @section('content')
 

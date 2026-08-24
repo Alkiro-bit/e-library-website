@@ -1,7 +1,7 @@
 {{-- resources/views/admin/books/edit.blade.php --}}
 @extends('layouts.admin')
 
-@section('title', 'Edit Buku — e-LiBraRy')
+@section('title', 'Edit Buku')
 
 @section('content')
 
