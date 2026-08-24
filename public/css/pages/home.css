@@ -30,7 +30,13 @@
 }
 
 /* Carousel */
-.carousel-wrapper { overflow: hidden; cursor: grab; }
+.carousel-wrapper {
+  overflow: hidden;
+  cursor: grab;
+  touch-action: pan-y;
+  user-select: none;
+}
+.carousel-wrapper:active { cursor: grabbing; }
 .carousel-track {
   display: flex;
   gap: 20px;
@@ -39,6 +45,7 @@
   scrollbar-width: none;
   scroll-behavior: auto;
 }
+.carousel-track.is-dragging .carousel-card { pointer-events: none; }
 .carousel-track::-webkit-scrollbar { display: none; }
 
 /* Category row */

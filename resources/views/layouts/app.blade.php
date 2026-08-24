@@ -15,6 +15,7 @@
 
   {{-- Component CSS --}}
   <link rel="stylesheet" href="{{ asset('css/components/header.css') }}">
+  <link rel="stylesheet" href="{{ asset('css/components/loader.css') }}">
 
   {{-- Livewire --}}
   @livewireStyles
@@ -26,6 +27,9 @@
   <script defer src="https://cdn.jsdelivr.net/npm/alpinejs@3.x.x/dist/cdn.min.js"></script>
 </head>
 <body>
+
+  {{-- Page Loader --}}
+  <x-loader />
 
   {{-- Reusable Header --}}
   @include('components.header')

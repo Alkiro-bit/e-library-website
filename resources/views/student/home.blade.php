@@ -12,7 +12,7 @@
 
 {{-- Background SVG layer --}}
 <div class="home-bg">
-  <img src="{{ asset('svg/bg_lines.svg') }}" alt="" class="home-bg__svg">
+  <img src="{{ asset('') }}" alt="" class="home-bg__svg">
 </div>
 
 <div class="home-content">
@@ -28,7 +28,8 @@
          x-data="bookCarousel()"
          x-init="init()"
          @mouseenter="pause()"
-         @mouseleave="resume()">
+         @mouseleave="resume()"
+         @wheel.prevent="scrollWheel($event)">
       <div class="carousel-track" x-ref="track">
         {{-- Books duplicated 3x for seamless loop --}}
         @foreach(array_merge($recommendedBooks, $recommendedBooks, $recommendedBooks) as $book)
@@ -60,7 +61,7 @@
 function bookCarousel() {
   return {
     timer: null,
-    speed: 0.3,
+    speed: 0.5,
     init() {
       this.resume();
     },
@@ -73,6 +74,10 @@ function bookCarousel() {
     },
     pause()  { clearInterval(this.timer); },
     resume() { this.timer = setInterval(() => this.step(), 16); },
+    scrollWheel(event) {
+      this.pause();
+      this.$refs.track.scrollLeft += event.deltaY || event.deltaX;
+    },
   }
 }
 </script>
