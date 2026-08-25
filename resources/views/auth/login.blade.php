@@ -29,7 +29,7 @@
                  type="text"
                  name="nis"
                  value="{{ old('nis') }}"
-                 placeholder="Masukkan NIS"
+                 placeholder="Enter NIS"
                  autofocus>
           @error('nis')<p class="form-error">{{ $message }}</p>@enderror
         </div>
@@ -39,11 +39,11 @@
           <input id="password"
                  type="password"
                  name="password"
-                 placeholder="Masukkan Password">
+                 placeholder="Enter Password">
           @error('password')<p class="form-error">{{ $message }}</p>@enderror
         </div>
 
-        <button type="submit" class="btn-masuk">Masuk</button>
+        <button type="submit" class="btn-masuk">Login</button>
       </form>
     </div>
 

@@ -10,7 +10,7 @@
       </svg>
       <input type="text"
              wire:model.live.debounce.200ms="search"
-             placeholder="Cari Judul/Pengarang/ISBN"
+             placeholder="Search Title/Author/ISBN"
              class="search-input">
     </div>
 
@@ -19,7 +19,7 @@
       <button type="button"
               wire:click="$set('kategori', 'semua')"
               class="category-chip {{ $kategori === 'semua' ? 'active' : '' }}">
-        Semua
+        All
       </button>
       @foreach($categories as $cat)
         <button type="button"
@@ -36,7 +36,7 @@
     @forelse($this->books as $book)
       <x-book-grid-card :book="$book" :key="$book['isbn']" />
     @empty
-      <p class="empty-state">Tidak ada buku ditemukan.</p>
+      <p class="empty-state">No books found.</p>
     @endforelse
   </div>
 

@@ -61,8 +61,7 @@
 function bookCarousel() {
   return {
     timer: null,
-    resumeTimer: null,
-    speed: 0.2,
+    speed: 0.5,
     init() {
       this.resume();
     },
@@ -73,20 +72,8 @@ function bookCarousel() {
         track.scrollLeft = 0;
       }
     },
-    pause()  {
-      clearInterval(this.timer);
-      clearTimeout(this.resumeTimer);
-    },
-    resume() {
-      clearTimeout(this.resumeTimer);
-      clearInterval(this.timer);
-      this.timer = setInterval(() => this.step(), 16);
-    },
-    scrollWheel(event) {
-      this.pause();
-      this.$refs.track.scrollLeft += event.deltaY || event.deltaX;
-      this.resumeTimer = setTimeout(() => this.resume(), 800);
-    },
+    pause()  { clearInterval(this.timer); },
+    resume() { this.timer = setInterval(() => this.step(), 30); },
   }
 }
 </script>

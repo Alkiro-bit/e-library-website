@@ -28,11 +28,11 @@
         </a>
         <a href="{{ route('admin.books.index') }}"
            class="sidebar-link {{ request()->routeIs('admin.books.*') ? 'active' : '' }}">
-          Buku
+          Books
         </a>
         <a href="{{ route('admin.requests.index') }}"
            class="sidebar-link {{ request()->routeIs('admin.requests.*') ? 'active' : '' }}">
-          Pengajuan
+          Requests
         </a>
       </nav>
     </aside>

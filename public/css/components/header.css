@@ -10,9 +10,7 @@
 }
 
 .header-inner {
-  max-width: 1280px ;
-  margin: 0 auto;
-  padding: 0 var(--space-lg);
+  width: 100%;
   height: 64px;
   display: flex;
   align-items: center;
@@ -41,6 +39,7 @@
 /* Login CTA button */
 .btn-login-cta {
   display: inline-block;
+  margin-right: var(--space-md);
   padding: 8px 24px;
   border: 1.5px solid var(--color-primary);
   border-radius: var(--radius-pill);

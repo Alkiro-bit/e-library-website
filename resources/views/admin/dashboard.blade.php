@@ -7,6 +7,6 @@
 
   {{-- TODO: bangun Admin Dashboard sesuai 07_SCREENS.md (stats cards + tabel + countdown) --}}
   <h1>Dashboard</h1>
-  <p>Dipinjam: {{ $totalDipinjam }} | Terlambat: {{ $totalTerlambat }} | Total Buku: {{ $totalBuku }}</p>
+  <p>Borrowed: {{ $totalDipinjam }} | Overdue: {{ $totalTerlambat }} | Total Books: {{ $totalBuku }}</p>
 
 @endsection

@@ -8,7 +8,7 @@
     <div class="loader-book"></div>
   </div>
   <img src="{{ asset('assets/logo.svg') }}" width="120" alt="e-LiBraRy">
-  <span class="loader-text">Memuat halaman…</span>
+  <span class="loader-text">Loading page…</span>
 </div>
 <script>
 window.addEventListener('load', function() {
