@@ -147,12 +147,17 @@
 
   .book-detail-fab {
     width: calc(100% - 32px);
-    justify-content: space-between;
-    gap: var(--space-sm);
+    justify-content: flex-start;
+    gap: var(--space-md);
     padding: 8px 8px 8px 16px;
     bottom: 16px;
+    overflow-x: auto;
   }
-  .fab-action { font-size: 0; gap: 0; }
-  .fab-action svg { width: 24px; height: 24px; }
-  .fab-cta { padding: 12px 22px; }
+  .fab-action {
+    flex-shrink: 0;
+    gap: 6px;
+    font-size: var(--text-xs);
+  }
+  .fab-action svg { width: 22px; height: 22px; }
+  .fab-cta { flex-shrink: 0; padding: 12px 18px; font-size: var(--text-xs); }
 }

@@ -24,10 +24,17 @@
   {{-- Page-specific CSS --}}
   @stack('styles')
 
+  {{-- Alpine.js stores --}}
+  <script src="{{ asset('js/toast-store.js') }}"></script>
+  <script src="{{ asset('js/favorite-store.js') }}"></script>
+
   {{-- Alpine.js --}}
   <script defer src="https://cdn.jsdelivr.net/npm/alpinejs@3.x.x/dist/cdn.min.js"></script>
 </head>
 <body>
+
+  {{-- Global Toast Notification --}}
+  <x-toast-notification />
 
   {{-- Page Loader --}}
   <x-loader />

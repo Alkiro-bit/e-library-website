@@ -1,7 +1,7 @@
 {{-- resources/views/student/books/show.blade.php --}}
 @extends('layouts.app')
 
-@section('title', $book['judul'])
+@section('title', $book['judul'] . ' — e-LiBraRy')
 
 @push('styles')
 <link rel="stylesheet" href="{{ asset('css/pages/book-detail.css') }}">
@@ -31,12 +31,12 @@
       <span class="book-detail-chip">{{ $book['subjek'] }}</span>
 
       <table class="book-meta-table">
-        <tr><td>Edition</td><td>{{ $book['edisi'] }}</td></tr>
-        <tr><td>Publisher</td><td>{{ $book['penerbit'] }}</td></tr>
-        <tr><td>Physical Description</td><td>{{ $book['deskripsi_fisik'] }}</td></tr>
+        <tr><td>Edisi</td><td>{{ $book['edisi'] }}</td></tr>
+        <tr><td>Penerbit</td><td>{{ $book['penerbit'] }}</td></tr>
+        <tr><td>Deskripsi Fisik</td><td>{{ $book['deskripsi_fisik'] }}</td></tr>
         <tr><td>ISBN</td><td>{{ $book['isbn'] }}</td></tr>
-        <tr><td>Subject</td><td>{{ $book['subjek'] }}</td></tr>
-        <tr><td>Language</td><td>{{ $book['bahasa'] }}</td></tr>
+        <tr><td>Subjek</td><td>{{ $book['subjek'] }}</td></tr>
+        <tr><td>Bahasa</td><td>{{ $book['bahasa'] }}</td></tr>
       </table>
     </div>
 
@@ -48,53 +48,46 @@
     <small>- Marcus Tullius Cicero</small>
   </div>
 
-  {{-- Floating action/nav bar --}}
-  <nav
-    class="book-detail-fab"
-    aria-label="Book actions"
-    x-data="{ favorite: false }"
-  >
-    <button
-      type="button"
-      class="fab-action"
-      aria-label="Share this book"
-      title="Share this book"
-      @click="navigator.share ? navigator.share({ title: @js($book['judul']), text: @js($book['penulis']), url: window.location.href }) : navigator.clipboard.writeText(window.location.href)"
-    >
-      <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
-        <circle cx="6" cy="12" r="2.5" stroke="currentColor" stroke-width="1.8"/>
-        <circle cx="17.5" cy="5.5" r="2.5" stroke="currentColor" stroke-width="1.8"/>
-        <circle cx="17.5" cy="18.5" r="2.5" stroke="currentColor" stroke-width="1.8"/>
-        <path d="M8.2 10.8l7-4M8.2 13.2l7 4" stroke="currentColor" stroke-width="1.8"/>
-      </svg>
-      Share this book
-    </button>
-    <button
-      type="button"
-      class="fab-action"
-      :aria-pressed="favorite.toString()"
-      aria-label="Add to favorites"
-      title="Add to favorites"
-      @click="favorite = !favorite"
-    >
-      <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
-        <path d="M6 3.5h12v17l-6-4.5-6 4.5z" :fill="favorite ? 'currentColor' : 'none'" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/>
-      </svg>
-      Add to favorites
-    </button>
-    @if($book['tersedia'])
-      <a href="{{ route('loans.create', $book['isbn']) }}" class="fab-cta">
-        <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
-          <path d="M12 5v14M5 12h14" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
-        </svg>
-        Borrow this book
-      </a>
-    @else
-      <a href="#" class="fab-cta disabled" aria-disabled="true">
-        Not Available
-      </a>
-    @endif
-  </nav>
-
 </div>
+
+{{-- Floating action bar --}}
+<div class="book-detail-fab" x-data>
+  <button type="button" class="fab-action">
+    <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+      <circle cx="6" cy="12" r="2.5" stroke="currentColor" stroke-width="1.8"/>
+      <circle cx="17.5" cy="5.5" r="2.5" stroke="currentColor" stroke-width="1.8"/>
+      <circle cx="17.5" cy="18.5" r="2.5" stroke="currentColor" stroke-width="1.8"/>
+      <path d="M8.2 10.8l7-4M8.2 13.2l7 4" stroke="currentColor" stroke-width="1.8"/>
+    </svg>
+    Share this book
+  </button>
+
+  <button type="button"
+          class="fab-action"
+          :class="{ 'is-favorited': $store.favorites.isFavorited('{{ $book['isbn'] }}') }"
+          @click="$store.favorites.toggle('{{ $book['isbn'] }}')">
+    <svg viewBox="0 0 24 24" 
+         fill="none" 
+         xmlns="http://www.w3.org/2000/svg"
+         :class="{ 'filled': $store.favorites.isFavorited('{{ $book['isbn'] }}') }">
+      <path d="M6 3.5h12v17l-6-4.5-6 4.5z" 
+            stroke="currentColor" 
+            stroke-width="1.8" 
+            stroke-linejoin="round"/>
+    </svg>
+    <span x-text="$store.favorites.isFavorited('{{ $book['isbn'] }}') ? 'Remove from Favorite' : 'Add to Favorite'"></span>
+  </button>
+
+  @if($book['tersedia'])
+    <a href="{{ route('loans.create', $book['isbn']) }}" class="fab-cta">
+      <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <path d="M12 5v14M5 12h14" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"/>
+      </svg>
+      Borrow this book
+    </a>
+  @else
+    <span class="fab-cta disabled">Unavailable</span>
+  @endif
+</div>
+
 @endsection
