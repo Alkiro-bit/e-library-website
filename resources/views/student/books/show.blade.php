@@ -5,6 +5,7 @@
 
 @push('styles')
 <link rel="stylesheet" href="{{ asset('css/pages/book-detail.css') }}">
+<link rel="stylesheet" href="{{ asset('css/components/modal-share.css') }}">
 @endpush
 
 @section('content')
@@ -31,12 +32,12 @@
       <span class="book-detail-chip">{{ $book['subjek'] }}</span>
 
       <table class="book-meta-table">
-        <tr><td>Edisi</td><td>{{ $book['edisi'] }}</td></tr>
-        <tr><td>Penerbit</td><td>{{ $book['penerbit'] }}</td></tr>
-        <tr><td>Deskripsi Fisik</td><td>{{ $book['deskripsi_fisik'] }}</td></tr>
+        <tr><td>Edition</td><td>{{ $book['edisi'] }}</td></tr>
+        <tr><td>Publisher</td><td>{{ $book['penerbit'] }}</td></tr>
+        <tr><td>Physical Description</td><td>{{ $book['deskripsi_fisik'] }}</td></tr>
         <tr><td>ISBN</td><td>{{ $book['isbn'] }}</td></tr>
-        <tr><td>Subjek</td><td>{{ $book['subjek'] }}</td></tr>
-        <tr><td>Bahasa</td><td>{{ $book['bahasa'] }}</td></tr>
+        <tr><td>Subject</td><td>{{ $book['subjek'] }}</td></tr>
+        <tr><td>Language</td><td>{{ $book['bahasa'] }}</td></tr>
       </table>
     </div>
 
@@ -52,7 +53,7 @@
 
 {{-- Floating action bar --}}
 <div class="book-detail-fab" x-data>
-  <button type="button" class="fab-action">
+  <button type="button" class="fab-action" @click="$dispatch('open-share-modal')">
     <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
       <circle cx="6" cy="12" r="2.5" stroke="currentColor" stroke-width="1.8"/>
       <circle cx="17.5" cy="5.5" r="2.5" stroke="currentColor" stroke-width="1.8"/>
@@ -66,13 +67,13 @@
           class="fab-action"
           :class="{ 'is-favorited': $store.favorites.isFavorited('{{ $book['isbn'] }}') }"
           @click="$store.favorites.toggle('{{ $book['isbn'] }}')">
-    <svg viewBox="0 0 24 24" 
-         fill="none" 
+    <svg viewBox="0 0 24 24"
+         fill="none"
          xmlns="http://www.w3.org/2000/svg"
          :class="{ 'filled': $store.favorites.isFavorited('{{ $book['isbn'] }}') }">
-      <path d="M6 3.5h12v17l-6-4.5-6 4.5z" 
-            stroke="currentColor" 
-            stroke-width="1.8" 
+      <path d="M6 3.5h12v17l-6-4.5-6 4.5z"
+            stroke="currentColor"
+            stroke-width="1.8"
             stroke-linejoin="round"/>
     </svg>
     <span x-text="$store.favorites.isFavorited('{{ $book['isbn'] }}') ? 'Remove from Favorite' : 'Add to Favorite'"></span>
@@ -89,5 +90,9 @@
     <span class="fab-cta disabled">Unavailable</span>
   @endif
 </div>
+
+<x-modal-share
+  :book-url="route('books.show', $book['isbn'])"
+  :book-title="$book['judul']" />
 
 @endsection
