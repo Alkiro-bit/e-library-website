@@ -53,6 +53,29 @@
   color: #fff;
 }
 
+/* Logout button */
+.btn-logout {
+  font-family: Poppins, sans-serif;
+
+  display: inline-block;
+  padding: 8px 24px;
+  border: 1.5px solid var(--color-danger);
+  border-radius: var(--radius-pill);
+  color: var(--color-danger);
+  font-size: var(--text-md);
+  font-weight: 600;
+  background: transparent;
+  cursor: pointer;
+  transition: background 0.15s, color 0.15s;
+
+  margin-right: var(--space-md);a
+}
+
+.btn-logout:hover {
+  background: var(--color-danger);
+  color: #fff;
+}
+
 /* Greeting */
 .header-greeting {
   font-size: 15px;

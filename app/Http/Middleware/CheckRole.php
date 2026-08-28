@@ -1,24 +1,25 @@
 <?php
 
-// app/Http/Middleware/CheckRole.php
-
 namespace App\Http\Middleware;
 
 use Closure;
 use Illuminate\Http\Request;
+use Illuminate\Support\Facades\Auth;
 
 class CheckRole
 {
     public function handle(Request $request, Closure $next, string $role)
     {
-        if (!session()->has('user')) {
-            return redirect()->route('login');
+        if ($role === 'siswa') {
+            if (!Auth::guard('anggota')->check()) {
+                return redirect()->route('login');
+            }
         }
 
-        if (session('user.role') !== $role) {
-            return session('user.role') === 'petugas'
-                ? redirect()->route('admin.dashboard')
-                : redirect()->route('home');
+        if ($role === 'petugas') {
+            if (!Auth::guard('pegawai')->check()) {
+                return redirect()->route('login');
+            }
         }
 
         return $next($request);

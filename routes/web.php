@@ -43,4 +43,5 @@ Route::middleware(['auth.role:petugas'])->prefix('admin')->name('admin.')->group
     Route::get('/requests',               [RequestController::class, 'index'])->name('requests.index');
     Route::patch('/requests/{id}/approve',[RequestController::class, 'approve'])->name('requests.approve');
     Route::patch('/requests/{id}/reject', [RequestController::class, 'reject'])->name('requests.reject');
+    Route::patch('/requests/{id}/return', [RequestController::class, 'return'])->name('requests.return');
 });

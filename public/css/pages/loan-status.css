@@ -1,0 +1,88 @@
+/* public/css/pages/loan-status.css */
+
+.loan-status-page {
+  padding: var(--space-xl) var(--space-lg);
+  max-width: 1280px; margin: 0 auto;
+}
+
+.loan-table-card {
+  background: white;
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-card);
+  overflow: hidden;
+}
+
+/* Header */
+.loan-table-header {
+  display: flex; align-items: center;
+  padding: 16px 24px;
+  border-bottom: 1px solid var(--color-border);
+}
+.loan-col-book   { flex: 5; font-size: var(--text-md); color: var(--color-muted); }
+.loan-col-period { flex: 4; font-size: var(--text-md); color: var(--color-muted); }
+.loan-col-status { flex: 2; font-size: var(--text-md); color: var(--color-muted); text-align: right; }
+
+/* Rows */
+.loan-table-row {
+  display: flex; align-items: center;
+  padding: 20px 24px;
+  border-bottom: 1px solid var(--color-border);
+  transition: background 0.1s;
+}
+.loan-table-row:last-child { border-bottom: none; }
+.loan-table-row:hover { background: #FAFAFA; }
+
+/* Book cell */
+.loan-book-cell { display: flex; align-items: center; gap: 12px; flex: 5; }
+.loan-book-thumb {
+  width: 48px; height: 64px;
+  object-fit: cover; border-radius: 6px; flex-shrink: 0;
+}
+.loan-book-info-title  { font-size: var(--text-md); font-weight: 700; }
+.loan-book-info-author { font-size: var(--text-sm); color: var(--color-muted); }
+
+/* Period cell */
+.loan-period-cell { flex: 4; font-size: var(--text-md); }
+
+/* Status cell */
+.loan-status-cell {
+  flex: 2; display: flex;
+  align-items: center; justify-content: flex-end; gap: 12px;
+}
+
+/* Status badges — loan page specific colors */
+.loan-badge {
+  display: inline-block;
+  padding: 5px 16px;
+  border-radius: var(--radius-pill);
+  font-size: var(--text-sm);
+  font-weight: 600;
+  white-space: nowrap;
+}
+.loan-badge--loaning  { background: #FFF3E0; color: #FF8400; }
+.loan-badge--pending  { background: #FFF3E0; color: #FF8400; }
+.loan-badge--late     { background: #FFEBEE; color: #FF0034; }
+.loan-badge--returned { background: #F5F5F5; color: #9E9E9E; }
+.loan-badge--rejected { background: #FFEBEE; color: #FF0034; }
+
+/* Hamburger menu */
+.loan-menu-btn {
+  background: none; border: none;
+  color: var(--color-muted); cursor: pointer;
+  font-size: 18px; padding: 4px;
+}
+
+/* Empty state */
+.loan-empty {
+  text-align: center;
+  padding: 60px 0;
+  color: var(--color-muted);
+  font-size: var(--text-md);
+}
+
+/* Mobile */
+@media (max-width: 768px) {
+  .loan-table-header { display: none; }
+  .loan-table-row { flex-direction: column; align-items: flex-start; gap: 12px; }
+  .loan-status-cell { width: 100%; justify-content: flex-start; }
+}

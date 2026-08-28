@@ -633,21 +633,559 @@ public function show(string $isbn)
 ## Borrow Form Page
 **View:** `resources/views/student/loans/create.blade.php`
 **Route:** `GET /borrow/{isbn}`
-**Controller:** `LoanController@create`
+**Layout:** `layouts/app.blade.php` — "Loan" nav link active
+**Controller:** `LoanController@create` + `LoanController@store`
+**CSS:** `public/css/pages/loan-form.css`
 
-Fields: NIS (readonly, from session), Nama Lengkap (readonly), Kelas (readonly), book preview
-CTA: **Kirim Pengajuan** → `POST /borrow`
-On success: redirect to `/loans` with session flash message
+```php
+// LoanController@create
+public function create(string $isbn)
+{
+    $book = Buku::with(['penulis'])->findOrFail($isbn);
+    $user = Auth::guard('anggota')->user();
+    return view('student.loans.create', compact('book', 'user'));
+}
+
+// LoanController@store
+public function store(Request $request)
+{
+    $request->validate(['isbn' => 'required', 'durasi_hari' => 'required|integer|min:1|max:30']);
+    $user = Auth::guard('anggota')->user();
+
+    $peminjaman = Peminjaman::create([
+        'nis'         => $user->nis,
+        'isbn'        => $request->isbn,
+        'durasi_hari' => $request->durasi_hari,
+        'status'      => 'menunggu',
+    ]);
+    // kode_unik dan id_transaksi di-generate otomatis di Model boot()
+
+    // Generate QR Code
+    $qr = QrCode::size(200)->generate($peminjaman->kode_unik);
+
+    return view('student.loans.create', compact('peminjaman', 'qr'))
+        ->with('showQr', true);
+}
+```
 
 ---
 
-## Loan Status Page
+### Visual Layout — State 1: Form (Image 1)
+
+```
+Page padding: 40px horizontal, 32px top
+
+[Page Heading SVG]
+  Asset: assets/svg/heading_loan_information.svg
+  Height: ~48px, margin-bottom: 32px
+
+[Main card]
+  Background: white
+  Border-radius: var(--radius-lg) — 16px
+  Box-shadow: var(--shadow-card)
+  Padding: 40px
+  Display: flex, gap: 48px
+
+  ┌─────────────────────────────────┬──────────────────────────────┐
+  │  LEFT — Form (flex 1)           │  RIGHT — Book Preview        │
+  │                                 │  (fixed ~320px)              │
+  │  Heading: "Borrower Information"│                              │
+  │  Poppins Bold, 28px, #000       │  Book cover image            │
+  │  margin-bottom: 28px            │  width: 300px                │
+  │                                 │  height: ~420px              │
+  │  [Name field]                   │  border-radius: 16px         │
+  │    Label: "Name"                │  object-fit: cover           │
+  │    Poppins Regular 14px #9E9E9E │  box-shadow: var(--shadow-   │
+  │    Input: READONLY              │    carousel)                 │
+  │    Value: user->nama_lengkap    │                              │
+  │    Style: pill shape            │  Below cover:                │
+  │    bg: #E8E8E8, border: none    │  Book title                  │
+  │    border-radius: 30px          │    Poppins Bold 18px #000    │
+  │    padding: 14px 20px           │  Author                      │
+  │    font: Poppins Regular 14px   │    Poppins Regular 13px      │
+  │    color: #555                  │    #9E9E9E                   │
+  │                                 │                              │
+  │  [Class + NIS row]              │                              │
+  │    Two inputs side by side      │                              │
+  │    gap: 16px                    │                              │
+  │    Class: READONLY              │                              │
+  │    NIS: READONLY                │                              │
+  │    Same pill style as Name      │                              │
+  │                                 │                              │
+  │  [Loan Duration]                │                              │
+  │    Label: "Loan Duration"       │                              │
+  │    Poppins Bold 14px #000       │                              │
+  │    margin-top: 24px             │                              │
+  │                                 │                              │
+  │    Select dropdown:             │                              │
+  │    border-radius: 30px          │                              │
+  │    border: 1px solid #E0E0E0    │                              │
+  │    bg: white                    │                              │
+  │    padding: 14px 20px           │                              │
+  │    appearance: none             │                              │
+  │    suffix: chevron up-down icon │                              │
+  │    placeholder: "Return Date"   │                              │
+  │                                 │                              │
+  │    Options:                     │                              │
+  │    - 3 hari  (value: 3)         │                              │
+  │    - 7 hari  (value: 7) default │                              │
+  │    - 14 hari (value: 14)        │                              │
+  │                                 │                              │
+  │    Helper text below select:    │                              │
+  │    Poppins Regular 12px #9E9E9E │                              │
+  │    e.g. "4 August 2026 -        │                              │
+  │           12 August 2026"       │                              │
+  │    Update dynamically via JS    │                              │
+  │    saat user ganti option       │                              │
+  │                                 │                              │
+  │  [Borrow button]                │                              │
+  │    Label: "Borrow"              │                              │
+  │    Background: #141DFE          │                              │
+  │    Color: white                 │                              │
+  │    Poppins Bold 16px            │                              │
+  │    Width: 100% (full left col)  │                              │
+  │    Height: 52px                 │                              │
+  │    Border-radius: 30px          │                              │
+  │    margin-top: 28px             │                              │
+  │    type: submit                 │                              │
+  └─────────────────────────────────┴──────────────────────────────┘
+```
+
+**Loan Duration Date Preview (JS):**
+```js
+// Update helper text saat user ganti durasi
+document.getElementById('durasi').addEventListener('change', function() {
+  const days   = parseInt(this.value);
+  const start  = new Date();
+  const end    = new Date();
+  end.setDate(end.getDate() + days);
+  const fmt = d => d.toLocaleDateString('id-ID', {day:'numeric', month:'long', year:'numeric'});
+  document.getElementById('date-preview').textContent = fmt(start) + ' - ' + fmt(end);
+});
+```
+
+---
+
+### Visual Layout — State 2: QR Code Modal (Image 2)
+
+Muncul sebagai **modal overlay** di atas form yang sama (form tidak diganti, cuma ditimpa modal).
+Implementasi: setelah `POST /borrow` berhasil, return view yang sama dengan variable `$showQr = true`.
+Alpine.js atau Blade `@if($showQr ?? false)` untuk show/hide modal.
+
+```
+Overlay: rgba(0,0,0,0.35), full screen, z-index: 150
+
+Modal card:
+  Background: white
+  Border-radius: var(--radius-lg) — 16px
+  Padding: 40px
+  Width: ~420px
+  Centered (absolute, top 50%, left 50%, transform -50%)
+  No close button — modal tetap terbuka sampai user lihat QR
+
+  [Heading]
+    "Your Code :"
+    Poppins Bold, 18px, color: var(--color-primary) #141DFE
+    text-align: center
+    margin-bottom: 20px
+
+  [QR Code area]
+    Container: 200×200px
+    Background: #F0F0F0
+    Border-radius: var(--radius-md)
+    Centered
+    Content: {!! $qr !!}  ← SVG dari simplesoftwareio/simple-qrcode
+
+  [Kode Unik]
+    Text: $peminjaman->kode_unik  e.g. "KODEUNIK821"
+    Poppins Bold, 20px, color: var(--color-primary) #141DFE
+    text-align: center
+    letter-spacing: 3px
+    margin-top: 16px
+
+  NOTE: Tidak ada tombol close di modal QR ini.
+  User menutup modal dengan menekan tombol di modal Succeed (state 3).
+```
+
+---
+
+### Visual Layout — State 3: Succeed Modal (Image 3)
+
+Muncul **menggantikan** QR modal — bisa di-trigger dari sisi admin (webhook/polling)
+ATAU untuk versi dummy: muncul otomatis setelah 3 detik QR modal ditampilkan (simulasi admin scan).
+
+```
+Overlay: sama dengan QR modal
+
+Modal card:
+  Background: white
+  Border-radius: var(--radius-lg)
+  Padding: 48px 40px
+  Width: ~500px
+  Centered
+
+  [Checkmark icon]
+    Large blue checkmark SVG
+    Color: var(--color-primary) #141DFE
+    Size: ~80px
+    Centered, margin-bottom: 16px
+
+  [Heading]
+    "Succeed!"
+    Poppins Bold, 28px, color: var(--color-primary) #141DFE
+    text-align: center
+    margin-bottom: 16px
+
+  [Quote]
+    italic, Poppins Regular 14px, color: #555
+    text-align: center
+    "A room without books is like a body without a soul."
+    "- Marcus Tullius Cicero"
+    margin-bottom: 28px
+
+  [Close button]
+    Label: "Close"
+    Background: var(--color-primary) #141DFE
+    Color: white
+    Poppins Bold 15px
+    Width: 100%
+    Height: 52px
+    Border-radius: 30px
+    On click: redirect ke route('loans.index')
+```
+
+**Implementasi dummy (tanpa real-time):**
+```blade
+{{-- Di view, tampilkan QR dulu, lalu setelah 3 detik tampilkan succeed --}}
+@if($showQr ?? false)
+<div x-data="{ step: 'qr' }" x-init="setTimeout(() => step = 'succeed', 3000)">
+
+  {{-- QR Modal --}}
+  <div x-show="step === 'qr'" class="modal-overlay"> ... </div>
+
+  {{-- Succeed Modal --}}
+  <div x-show="step === 'succeed'" class="modal-overlay"> ... </div>
+
+</div>
+@endif
+```
+
+---
+
+### CSS (`public/css/pages/loan-form.css`)
+```css
+.loan-form-page {
+  padding: var(--space-xl) var(--space-lg);
+  max-width: 1280px;
+  margin: 0 auto;
+}
+
+/* Main card */
+.loan-card {
+  background: var(--color-bg);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-card);
+  padding: 40px;
+  display: flex;
+  gap: 48px;
+  align-items: flex-start;
+}
+
+/* Form side */
+.loan-form-side { flex: 1; }
+.loan-form-title { font-size: var(--text-xl); font-weight: 700; margin-bottom: 28px; }
+
+.loan-field { margin-bottom: var(--space-md); }
+.loan-label { font-size: var(--text-md); color: var(--color-muted); margin-bottom: 6px; display: block; }
+
+.loan-input-readonly {
+  width: 100%;
+  background: #E8E8E8;
+  border: none;
+  border-radius: var(--radius-pill);
+  padding: 14px 20px;
+  font-size: var(--text-md);
+  font-family: var(--font-base);
+  color: #555;
+  cursor: default;
+}
+
+.loan-row { display: flex; gap: 16px; }
+.loan-row .loan-field { flex: 1; }
+
+.loan-duration-label { font-size: var(--text-md); font-weight: 700; margin-bottom: 8px; display: block; margin-top: 24px; }
+
+.loan-select-wrapper { position: relative; }
+.loan-select {
+  width: 100%;
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-pill);
+  padding: 14px 44px 14px 20px;
+  font-size: var(--text-md);
+  font-family: var(--font-base);
+  background: white;
+  appearance: none;
+  cursor: pointer;
+}
+.loan-select-chevron {
+  position: absolute; right: 16px; top: 50%; transform: translateY(-50%);
+  pointer-events: none; color: var(--color-muted);
+}
+.loan-date-preview { font-size: var(--text-xs); color: var(--color-muted); margin-top: 6px; }
+
+.btn-borrow {
+  width: 100%; height: 52px; margin-top: 28px;
+  background: var(--color-primary); color: white;
+  border: none; border-radius: var(--radius-pill);
+  font-size: var(--text-base); font-weight: 700;
+  font-family: var(--font-base); cursor: pointer;
+  transition: opacity 0.15s;
+}
+.btn-borrow:hover { opacity: 0.88; }
+
+/* Book preview side */
+.loan-book-side { flex-shrink: 0; width: 300px; text-align: center; }
+.loan-book-cover {
+  width: 100%; height: 420px;
+  object-fit: cover; border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-carousel);
+  margin-bottom: 16px;
+}
+.loan-book-title  { font-size: 18px; font-weight: 700; margin-bottom: 4px; }
+.loan-book-author { font-size: var(--text-sm); color: var(--color-muted); }
+
+/* Modal overlay */
+.modal-overlay {
+  position: fixed; inset: 0;
+  background: rgba(0,0,0,0.35);
+  z-index: 150;
+  display: flex; align-items: center; justify-content: center;
+}
+.modal-card {
+  background: white;
+  border-radius: var(--radius-lg);
+  padding: 40px;
+  width: 420px;
+  text-align: center;
+}
+
+/* QR modal */
+.modal-heading-qr { font-size: 18px; font-weight: 700; color: var(--color-primary); margin-bottom: 20px; }
+.modal-qr-box {
+  width: 200px; height: 200px;
+  background: #F0F0F0; border-radius: var(--radius-md);
+  margin: 0 auto; display: flex; align-items: center; justify-content: center;
+}
+.modal-kode-unik {
+  font-size: 20px; font-weight: 700;
+  color: var(--color-primary); letter-spacing: 3px; margin-top: 16px;
+}
+
+/* Succeed modal */
+.modal-checkmark { font-size: 80px; color: var(--color-primary); margin-bottom: 16px; }
+.modal-succeed-title { font-size: 28px; font-weight: 700; color: var(--color-primary); margin-bottom: 16px; }
+.modal-quote { font-style: italic; font-size: var(--text-md); color: #555; margin-bottom: 28px; }
+.btn-modal-close {
+  width: 100%; height: 52px;
+  background: var(--color-primary); color: white;
+  border: none; border-radius: var(--radius-pill);
+  font-size: var(--text-base); font-weight: 700;
+  font-family: var(--font-base); cursor: pointer;
+}
+
+/* Mobile */
+@media (max-width: 768px) {
+  .loan-card { flex-direction: column; }
+  .loan-book-side { width: 100%; }
+  .modal-card { width: 90vw; padding: 28px; }
+}
+```
+
+---
+
+## Loan Status Page (Your Loan)
 **View:** `resources/views/student/loans/index.blade.php`
 **Route:** `GET /loans`
+**Layout:** `layouts/app.blade.php` — "Loan" nav link active
+**Controller:** `LoanController@index`
+**CSS:** `public/css/pages/loan-status.css`
 
-Tab bar: **Aktif** | **Riwayat** (Alpine.js tab toggle)
-Active loan card: shows countdown timer using JS `setInterval`
-Overdue card: red background, "TERLAMBAT" label
+```php
+// LoanController@index
+public function index()
+{
+    $user  = Auth::guard('anggota')->user();
+    $loans = Peminjaman::with(['buku.penulis'])
+        ->where('nis', $user->nis)
+        ->orderByDesc('waktu_pengajuan')
+        ->get();
+
+    return view('student.loans.index', compact('loans'));
+}
+```
+
+---
+
+### Visual Layout (Image 4)
+
+```
+Page padding: 40px horizontal, 32px top
+
+[Page Heading SVG]
+  Asset: assets/svg/heading_your_loan.svg
+  Height: ~48px, margin-bottom: 24px
+
+[Loan table card]
+  Background: white
+  Border-radius: var(--radius-lg)
+  Box-shadow: var(--shadow-card)
+  Overflow: hidden
+  Width: 100%
+
+  [Table header row]
+    Background: white
+    Border-bottom: 1px solid var(--color-border)
+    Padding: 16px 24px
+    Three columns:
+      "Book"   → left-aligned, flex ~50% width
+      "Period" → left-aligned, flex ~35% width
+      "Status" → right-aligned, flex ~15% width
+    Font: Poppins Regular 14px, color: var(--color-muted) #9E9E9E
+
+  [Table data rows]
+    Each row: one loan record
+    Border-bottom: 1px solid var(--color-border)
+    Last row: no border-bottom
+    Padding: 20px 24px
+    Hover: background #FAFAFA
+
+    Book column:
+      Display: flex, align-items: center, gap: 12px
+      [Thumbnail] 48×64px, border-radius: 6px, object-fit: cover
+      [Text column]
+        Title: Poppins Bold 14px #000
+        Author: Poppins Regular 13px #9E9E9E
+
+    Period column:
+      Format: "08 Aug 2026 - 15 Aug 2026"
+      Font: Poppins Regular 14px #000
+      If status == 'menunggu': tampilkan "Menunggu persetujuan"
+        color: var(--color-muted)
+
+    Status column:
+      [Status badge] pill shape
+        'menunggu'     → bg: #FFF3E0, color: #FF8400, label: "Pending"
+        'aktif'        → bg: #FFF8E1, color: #FF8400, label: "Loaning"
+                         (sesuai design — warna orange muda)
+        'terlambat'    → bg: #FFEBEE, color: #FF0034, label: "Late"
+        'dikembalikan' → bg: #F5F5F5, color: #9E9E9E, label: "Returned"
+        'ditolak'      → bg: #FFEBEE, color: #FF0034, label: "Rejected"
+
+      [Hamburger icon ≡]
+        Di sebelah kanan badge
+        Color: #9E9E9E
+        On click: dropdown menu kecil (Alpine.js)
+          - "Lihat QR Code" → buka kembali QR modal untuk loan ini
+          - (Fitur lain bisa ditambah nanti)
+
+  [Empty state]
+    Jika $loans kosong:
+    Centered text: "Belum ada peminjaman"
+    Font: Poppins Regular 14px var(--color-muted)
+    Padding: 60px 0
+```
+
+---
+
+### CSS (`public/css/pages/loan-status.css`)
+```css
+.loan-status-page {
+  padding: var(--space-xl) var(--space-lg);
+  max-width: 1280px; margin: 0 auto;
+}
+
+.loan-table-card {
+  background: white;
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-card);
+  overflow: hidden;
+}
+
+/* Header */
+.loan-table-header {
+  display: flex; align-items: center;
+  padding: 16px 24px;
+  border-bottom: 1px solid var(--color-border);
+}
+.loan-col-book   { flex: 5; font-size: var(--text-md); color: var(--color-muted); }
+.loan-col-period { flex: 4; font-size: var(--text-md); color: var(--color-muted); }
+.loan-col-status { flex: 2; font-size: var(--text-md); color: var(--color-muted); text-align: right; }
+
+/* Rows */
+.loan-table-row {
+  display: flex; align-items: center;
+  padding: 20px 24px;
+  border-bottom: 1px solid var(--color-border);
+  transition: background 0.1s;
+}
+.loan-table-row:last-child { border-bottom: none; }
+.loan-table-row:hover { background: #FAFAFA; }
+
+/* Book cell */
+.loan-book-cell { display: flex; align-items: center; gap: 12px; flex: 5; }
+.loan-book-thumb {
+  width: 48px; height: 64px;
+  object-fit: cover; border-radius: 6px; flex-shrink: 0;
+}
+.loan-book-info-title  { font-size: var(--text-md); font-weight: 700; }
+.loan-book-info-author { font-size: var(--text-sm); color: var(--color-muted); }
+
+/* Period cell */
+.loan-period-cell { flex: 4; font-size: var(--text-md); }
+
+/* Status cell */
+.loan-status-cell {
+  flex: 2; display: flex;
+  align-items: center; justify-content: flex-end; gap: 12px;
+}
+
+/* Status badges — loan page specific colors */
+.loan-badge {
+  display: inline-block;
+  padding: 5px 16px;
+  border-radius: var(--radius-pill);
+  font-size: var(--text-sm);
+  font-weight: 600;
+  white-space: nowrap;
+}
+.loan-badge--loaning  { background: #FFF3E0; color: #FF8400; }
+.loan-badge--pending  { background: #FFF3E0; color: #FF8400; }
+.loan-badge--late     { background: #FFEBEE; color: #FF0034; }
+.loan-badge--returned { background: #F5F5F5; color: #9E9E9E; }
+.loan-badge--rejected { background: #FFEBEE; color: #FF0034; }
+
+/* Hamburger menu */
+.loan-menu-btn {
+  background: none; border: none;
+  color: var(--color-muted); cursor: pointer;
+  font-size: 18px; padding: 4px;
+}
+
+/* Empty state */
+.loan-empty {
+  text-align: center;
+  padding: 60px 0;
+  color: var(--color-muted);
+  font-size: var(--text-md);
+}
+
+/* Mobile */
+@media (max-width: 768px) {
+  .loan-table-header { display: none; }
+  .loan-table-row { flex-direction: column; align-items: flex-start; gap: 12px; }
+  .loan-status-cell { width: 100%; justify-content: flex-start; }
+}
+```
 
 ---
 

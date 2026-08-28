@@ -1,35 +1,47 @@
 <?php
 
-// app/Livewire/BooksFilter.php
-
 namespace App\Livewire;
 
-use App\Services\DummyDataService;
+use App\Models\Buku;
+use App\Models\Jenis;
 use Livewire\Attributes\Computed;
 use Livewire\Attributes\Url;
 use Livewire\Component;
+use Livewire\WithPagination;
 
 class BooksFilter extends Component
 {
+    use WithPagination;
+
     #[Url(as: 'search')]
     public string $search = '';
 
     #[Url(as: 'kategori')]
     public string $kategori = 'semua';
 
-    #[Computed]
-    public function books(): array
+    public function updatingSearch()
     {
-        return DummyDataService::filterBooks(
-            $this->search !== '' ? $this->search : null,
-            $this->kategori !== 'semua' ? $this->kategori : null,
-        );
+        $this->resetPage();
+    }
+
+    public function updatingKategori()
+    {
+        $this->resetPage();
+    }
+
+    #[Computed]
+    public function books()
+    {
+        return Buku::with(['penulis', 'penerbit', 'jenis'])
+            ->search($this->search ?: null)
+            ->byKategori($this->kategori !== 'semua' ? $this->kategori : null)
+            ->paginate(12);
     }
 
     public function render()
     {
         return view('livewire.books-filter', [
-            'categories' => DummyDataService::categories(),
+            'categories' => Jenis::all(),
         ]);
     }
 }

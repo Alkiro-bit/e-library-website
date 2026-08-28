@@ -1,23 +1,31 @@
 <?php
 
-// app/Http/Controllers/Student/BookController.php
-
 namespace App\Http\Controllers\Student;
 
 use App\Http\Controllers\Controller;
-use App\Services\DummyDataService;
+use App\Models\Buku;
+use Illuminate\Http\Request;
 
 class BookController extends Controller
 {
-    public function index()
+    public function index(Request $request)
     {
-        return view('student.books.index');
+        $books = Buku::with(['penulis', 'penerbit', 'jenis'])
+            ->search($request->get('search'))
+            ->byKategori($request->get('kategori'))
+            ->paginate(12);
+
+        return view('student.books.index', [
+            'books'      => $books,
+            'categories' => \App\Models\Jenis::all(),
+            'activeKat'  => $request->get('kategori', 'semua'),
+            'search'     => $request->get('search', ''),
+        ]);
     }
 
     public function show(string $isbn)
     {
-        $book = DummyDataService::findBook($isbn);
-        abort_if(!$book, 404);
+        $book = Buku::with(['penulis', 'penerbit', 'jenis'])->findOrFail($isbn);
 
         return view('student.books.show', compact('book'));
     }

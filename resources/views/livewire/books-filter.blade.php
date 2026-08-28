@@ -21,13 +21,15 @@
               class="category-chip {{ $kategori === 'semua' ? 'active' : '' }}">
         All
       </button>
-      @foreach($categories as $cat)
-        <button type="button"
-                wire:click="$set('kategori', '{{ $cat['id'] }}')"
-                class="category-chip {{ $kategori === $cat['id'] ? 'active' : '' }}">
-          {{ $cat['nama'] }}
-        </button>
-      @endforeach
+      @if($categories->count() > 0)
+        @foreach($categories as $cat)
+          <button type="button"
+                  wire:click="$set('kategori', '{{ $cat->id_jenis }}')"
+                  class="category-chip {{ $kategori === $cat->id_jenis ? 'active' : '' }}">
+            {{ $cat->nama_jenis }}
+          </button>
+        @endforeach
+      @endif
     </div>
   </div>
 

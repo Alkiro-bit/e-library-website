@@ -16,28 +16,34 @@
             request()->routeIs('loans.index', 'loans.create') => 'loans',
             default                                    => null,
         };
-    @endphp
+      @endphp
 
-    <a href="{{ route('home') }}"
-       class="nav-link {{ $activeSection === 'home' ? 'active' : '' }}">
-      Home
-    </a>
-    <a href="{{ route('books.index') }}"
-       class="nav-link {{ $activeSection === 'books' ? 'active' : '' }}">
-      Books
-    </a>
-    <a href="{{ route('loans.index') }}"
-       class="nav-link {{ $activeSection === 'loans' ? 'active' : '' }}">
-      Loan
-    </a>
-  </nav>
+      <a href="{{ route('home') }}"
+         class="nav-link {{ $activeSection === 'home' ? 'active' : '' }}">
+        Home
+      </a>
+      <a href="{{ route('books.index') }}"
+         class="nav-link {{ $activeSection === 'books' ? 'active' : '' }}">
+        Books
+      </a>
+      <a href="{{ route('loans.index') }}"
+         class="nav-link {{ $activeSection === 'loans' ? 'active' : '' }}">
+        Loan
+      </a>
+    </nav>
 
-    {{-- Right: Login CTA or user greeting --}}
+    {{-- Right: Login CTA or user greeting/logout --}}
     <div class="header-right">
-      @if(session('user'))
-        <span class="header-greeting">
-          hi, <em>{{ session('user.nama') }}</em>
-        </span>
+      @php
+        $isSiswa = Auth::guard('anggota')->check();
+        $isPetugas = Auth::guard('pegawai')->check();
+      @endphp
+
+      @if($isSiswa || $isPetugas)
+        <form action="{{ route('logout') }}" method="POST" class="d-inline">
+          @csrf
+          <button type="submit" class="btn-logout">Logout</button>
+        </form>
       @else
         <a href="{{ route('login') }}" class="btn-login-cta">Login</a>
       @endif

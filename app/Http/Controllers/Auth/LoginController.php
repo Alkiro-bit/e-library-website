@@ -1,20 +1,20 @@
 <?php
 
-// app/Http/Controllers/Auth/LoginController.php
-
 namespace App\Http\Controllers\Auth;
 
 use App\Http\Controllers\Controller;
 use Illuminate\Http\Request;
+use Illuminate\Support\Facades\Auth;
 
 class LoginController extends Controller
 {
     public function showForm()
     {
-        if (session()->has('user')) {
-            return session('user.role') === 'petugas'
-                ? redirect()->route('admin.dashboard')
-                : redirect()->route('home');
+        if (Auth::guard('anggota')->check()) {
+            return redirect()->route('home');
+        }
+        if (Auth::guard('pegawai')->check()) {
+            return redirect()->route('admin.dashboard');
         }
 
         return view('auth.login');
@@ -23,47 +23,38 @@ class LoginController extends Controller
     public function login(Request $request)
     {
         $credentials = $request->validate([
-            'nis'      => ['required'],
-            'password' => ['required'],
+            'identifier' => ['required'],
+            'password'   => ['required'],
+            'role'       => ['required', 'in:siswa,petugas'],
         ]);
 
-        // Dummy accounts — diganti query DB saat backend ready
-        $accounts = [
-            '14146'   => ['password' => 'password', 'user' => [
-                'id'    => '14146',
-                'nama'  => 'Altaf Azka',
-                'kelas' => 'XII RPL 1',
-                'role'  => 'siswa',
-            ]],
-            'petugas' => ['password' => 'password', 'user' => [
-                'id'    => 'PTG-01',
-                'nama'  => 'Petugas Perpustakaan',
-                'kelas' => null,
-                'role'  => 'petugas',
-            ]],
-        ];
-
-        $account = $accounts[$credentials['nis']] ?? null;
-
-        if (!$account || $account['password'] !== $credentials['password']) {
-            return back()
-                ->withErrors(['nis' => 'NIS atau password salah.'])
-                ->onlyInput('nis');
+        if ($credentials['role'] === 'siswa') {
+            if (Auth::guard('anggota')->attempt(['nis' => $credentials['identifier'], 'password' => $credentials['password']])) {
+                $request->session()->regenerate();
+                return redirect()->intended(route('home'));
+            }
         }
 
-        session(['user' => $account['user']]);
+        if ($credentials['role'] === 'petugas') {
+            if (Auth::guard('pegawai')->attempt(['id_pegawai' => $credentials['identifier'], 'password' => $credentials['password']])) {
+                $request->session()->regenerate();
+                return redirect()->intended(route('admin.dashboard'));
+            }
+        }
 
-        return $account['user']['role'] === 'petugas'
-            ? redirect()->route('admin.dashboard')
-            : redirect()->route('home');
+        return back()->withErrors([
+            'login' => 'NIS/ID atau password salah.',
+        ])->onlyInput('identifier');
     }
 
-    public function logout()
+    public function logout(Request $request)
     {
-        session()->forget('user');
-        session()->invalidate();
-        session()->regenerateToken();
+        Auth::guard('anggota')->logout();
+        Auth::guard('pegawai')->logout();
 
-        return redirect()->route('login');
+        $request->session()->invalidate();
+        $request->session()->regenerateToken();
+
+        return redirect()->route('home');
     }
 }

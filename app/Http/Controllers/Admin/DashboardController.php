@@ -1,23 +1,23 @@
 <?php
 
-// app/Http/Controllers/Admin/DashboardController.php
-
 namespace App\Http\Controllers\Admin;
 
 use App\Http\Controllers\Controller;
-use App\Services\DummyDataService;
+use App\Models\Buku;
+use App\Models\Peminjaman;
 
 class DashboardController extends Controller
 {
     public function index()
     {
-        $loans = DummyDataService::loans();
-
         return view('admin.dashboard', [
-            'totalDipinjam'  => count(array_filter($loans, fn($l) => $l['status'] === 'aktif')),
-            'totalTerlambat' => count(array_filter($loans, fn($l) => $l['status'] === 'terlambat')),
-            'totalBuku'      => count(DummyDataService::books()),
-            'loans'          => $loans,
+            'totalDipinjam'  => Peminjaman::where('status', 'aktif')->count(),
+            'totalTerlambat' => Peminjaman::where('status', 'terlambat')->count(),
+            'totalBuku'      => Buku::count(),
+            'loans'          => Peminjaman::with(['anggota', 'buku'])
+                ->whereIn('status', ['aktif', 'terlambat'])
+                ->orderBy('batas_waktu')
+                ->get(),
         ]);
     }
 }

@@ -1,0 +1,505 @@
+﻿<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Home</title>
+  <link rel="icon" type="image/svg+xml" href="http://127.0.0.1:8899/assets/logo.svg">
+
+  
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&display=swap" rel="stylesheet">
+
+  
+  <link rel="stylesheet" href="http://127.0.0.1:8899/css/app.css">
+
+  
+  <link rel="stylesheet" href="http://127.0.0.1:8899/css/components/header.css">
+  <link rel="stylesheet" href="http://127.0.0.1:8899/css/components/loader.css">
+
+  
+  <!-- Livewire Styles --><style >[wire\:loading][wire\:loading], [wire\:loading\.delay][wire\:loading\.delay], [wire\:loading\.list-item][wire\:loading\.list-item], [wire\:loading\.inline-block][wire\:loading\.inline-block], [wire\:loading\.inline][wire\:loading\.inline], [wire\:loading\.block][wire\:loading\.block], [wire\:loading\.flex][wire\:loading\.flex], [wire\:loading\.table][wire\:loading\.table], [wire\:loading\.grid][wire\:loading\.grid], [wire\:loading\.inline-flex][wire\:loading\.inline-flex] {display: none;}[wire\:loading\.delay\.none][wire\:loading\.delay\.none], [wire\:loading\.delay\.shortest][wire\:loading\.delay\.shortest], [wire\:loading\.delay\.shorter][wire\:loading\.delay\.shorter], [wire\:loading\.delay\.short][wire\:loading\.delay\.short], [wire\:loading\.delay\.default][wire\:loading\.delay\.default], [wire\:loading\.delay\.long][wire\:loading\.delay\.long], [wire\:loading\.delay\.longer][wire\:loading\.delay\.longer], [wire\:loading\.delay\.longest][wire\:loading\.delay\.longest] {display: none;}[wire\:offline][wire\:offline] {display: none;}[wire\:dirty]:not(textarea):not(input):not(select) {display: none;}:root {--livewire-progress-bar-color: #2299dd;}[x-cloak] {display: none !important;}[wire\:cloak] {display: none !important;}dialog#livewire-error::backdrop {background-color: rgba(0, 0, 0, .6);}</style>
+
+  
+  <link rel="stylesheet" href="http://127.0.0.1:8899/css/components/carousel.css">
+<link rel="stylesheet" href="http://127.0.0.1:8899/css/pages/home.css">
+
+  
+  <script src="http://127.0.0.1:8899/js/toast-store.js"></script>
+  <script src="http://127.0.0.1:8899/js/favorite-store.js"></script>
+
+  
+  <script defer src="https://cdn.jsdelivr.net/npm/alpinejs@3.x.x/dist/cdn.min.js"></script>
+</head>
+<body>
+
+  
+  <div x-data
+     x-cloak
+     x-show="$store.toast.visible"
+     x-transition:enter="toast-enter"
+     x-transition:enter-start="toast-enter-start"
+     x-transition:enter-end="toast-enter-end"
+     x-transition:leave="toast-leave"
+     x-transition:leave-start="toast-leave-start"
+     x-transition:leave-end="toast-leave-end"
+     class="toast-notification"
+     :class="'toast-' + $store.toast.type"
+     x-id="['toast']">
+
+  
+  <div x-show="$store.toast.type === 'success'" class="toast-icon">
+    <svg width="28" height="28" viewBox="0 0 28 28" fill="none" xmlns="http://www.w3.org/2000/svg">
+      <circle cx="14" cy="14" r="13.5" stroke="currentColor" fill="white"/>
+      <path fill-rule="evenodd" clip-rule="evenodd" d="M20 9.7C20.117 9.57 20.208 9.42 20.265 9.26C20.322 9.1 20.344 8.93 20.33 8.76C20.316 8.59 20.267 8.43 20.186 8.28C20.105 8.13 19.994 8 19.86 7.89C19.726 7.78 19.573 7.70 19.408 7.65C19.243 7.60 19.07 7.58 18.898 7.60C18.726 7.62 18.56 7.67 18.408 7.75C18.256 7.83 18.122 7.94 18.013 8.07L12.263 15.31L9.313 12.36C9.067 12.13 8.738 12.00 8.396 12.00C8.054 12.01 7.728 12.14 7.490 12.38C7.252 12.61 7.118 12.93 7.115 13.26C7.112 13.60 7.241 13.92 7.476 14.16L11.476 18.16C11.606 18.29 11.761 18.39 11.932 18.45C12.103 18.52 12.286 18.55 12.470 18.54C12.654 18.53 12.833 18.49 12.997 18.41C13.161 18.33 13.306 18.22 13.423 18.08L20 9.7Z" fill="currentColor"/>
+    </svg>
+  </div>
+
+  
+  <div x-show="$store.toast.type === 'error'" class="toast-icon">
+    <svg width="28" height="28" viewBox="0 0 28 28" fill="none" xmlns="http://www.w3.org/2000/svg">
+      <circle cx="14" cy="14" r="13.5" stroke="currentColor" fill="white"/>
+      <path d="M8 8L20 20M20 8L8 20" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"/>
+    </svg>
+  </div>
+
+  
+  <div x-show="$store.toast.type === 'info'" class="toast-icon">
+    <svg width="28" height="28" viewBox="0 0 28 28" fill="none" xmlns="http://www.w3.org/2000/svg">
+      <circle cx="14" cy="14" r="13.5" stroke="currentColor" fill="white"/>
+      <path d="M14 9V14M14 18H14.01" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"/>
+    </svg>
+  </div>
+
+  <span class="toast-message" x-text="$store.toast.message"></span>
+</div>
+  
+  <div class="page-loader" id="pageLoader">
+  <div class="loader-books">
+    <div class="loader-book"></div>
+    <div class="loader-book"></div>
+    <div class="loader-book"></div>
+    <div class="loader-book"></div>
+    <div class="loader-book"></div>
+  </div>
+  <img src="http://127.0.0.1:8899/assets/logo.svg" width="120" alt="e-LiBraRy">
+  <span class="loader-text">Loading page…</span>
+</div>
+<script>
+window.addEventListener('load', function() {
+  var loader = document.getElementById('pageLoader');
+  loader.classList.add('is-hidden');
+  setTimeout(function() { loader.style.display = 'none'; }, 300);
+});
+</script>
+
+  
+  <header class="app-header">
+  <div class="header-inner">
+
+    
+    <a href="http://127.0.0.1:8899" class="header-logo">
+      <img src="http://127.0.0.1:8899/assets/logo.svg" alt="e-LiBraRy" width="120" height="36">
+    </a>
+
+    
+    <nav class="header-nav">
+      
+      <a href="http://127.0.0.1:8899"
+         class="nav-link active">
+        Home
+      </a>
+      <a href="http://127.0.0.1:8899/books"
+         class="nav-link ">
+        Books
+      </a>
+      <a href="http://127.0.0.1:8899/loans"
+         class="nav-link ">
+        Loan
+      </a>
+    </nav>
+
+    
+    <div class="header-right">
+      
+              <form action="http://127.0.0.1:8899/logout" method="POST" class="d-inline">
+          <input type="hidden" name="_token" value="B1OjQhizTrSJlmWBfZc6gKlWHgmA85r3ZRqynxmz" autocomplete="off">          <button type="submit" class="btn-logout">Logout</button>
+        </form>
+          </div>
+
+  </div>
+</header>
+  
+  <main>
+    
+
+<div class="home-bg">
+  <img src="http://127.0.0.1:8899/" alt="" class="home-bg__svg">
+</div>
+
+<div class="home-content">
+
+  
+  <section class="section-recommendation">
+    <div class="svg-heading-placeholder">
+      <img src="http://127.0.0.1:8899/svg/Book Recomendation.svg" alt="Book Recommendation">
+    </div>
+
+    
+    <div class="carousel-wrapper"
+         x-data="bookCarousel()"
+         x-init="init()">
+      <div class="carousel-track"
+           x-ref="track"
+           @wheel.prevent="scrollWheel($event)">
+        
+                  <a href="http://127.0.0.1:8899/books/978-602-0000-02-2" class="carousel-card">
+  <img src="https://placehold.co/220x340/6a0dad/white?text=Butterflies"
+       alt="Butterflies"
+       class="carousel-card__img"
+       loading="lazy">
+</a>
+                  <a href="http://127.0.0.1:8899/books/978-602-0000-06-6" class="carousel-card">
+  <img src="https://placehold.co/220x340/e05c2a/white?text=Normal+People"
+       alt="Normal People"
+       class="carousel-card__img"
+       loading="lazy">
+</a>
+                  <a href="http://127.0.0.1:8899/books/978-602-0000-07-7" class="carousel-card">
+  <img src="https://placehold.co/220x340/1a1a1a/white?text=Anne+Frank"
+       alt="The Diary of a Young Girl"
+       class="carousel-card__img"
+       loading="lazy">
+</a>
+                  <a href="http://127.0.0.1:8899/books/978-602-0000-08-8" class="carousel-card">
+  <img src="https://placehold.co/220x340/f5e6c8/333?text=Tuesdays"
+       alt="Tuesdays with Morrie"
+       class="carousel-card__img"
+       loading="lazy">
+</a>
+                  <a href="http://127.0.0.1:8899/books/978-602-0000-09-9" class="carousel-card">
+  <img src="https://placehold.co/220x340/1a3a5c/white?text=Gatsby"
+       alt="The Great Gatsby"
+       class="carousel-card__img"
+       loading="lazy">
+</a>
+                  <a href="http://127.0.0.1:8899/books/978-602-0000-11-2" class="carousel-card">
+  <img src="https://placehold.co/220x340/000000/white?text=Atomic+Habits"
+       alt="Atomic Habits"
+       class="carousel-card__img"
+       loading="lazy">
+</a>
+                  <a href="http://127.0.0.1:8899/books/978-602-0000-12-9" class="carousel-card">
+  <img src="https://placehold.co/220x340/f5c518/333?text=Rich+Dad"
+       alt="Rich Dad Poor Dad"
+       class="carousel-card__img"
+       loading="lazy">
+</a>
+                  <a href="http://127.0.0.1:8899/books/978-602-0000-02-2" class="carousel-card">
+  <img src="https://placehold.co/220x340/6a0dad/white?text=Butterflies"
+       alt="Butterflies"
+       class="carousel-card__img"
+       loading="lazy">
+</a>
+                  <a href="http://127.0.0.1:8899/books/978-602-0000-06-6" class="carousel-card">
+  <img src="https://placehold.co/220x340/e05c2a/white?text=Normal+People"
+       alt="Normal People"
+       class="carousel-card__img"
+       loading="lazy">
+</a>
+                  <a href="http://127.0.0.1:8899/books/978-602-0000-07-7" class="carousel-card">
+  <img src="https://placehold.co/220x340/1a1a1a/white?text=Anne+Frank"
+       alt="The Diary of a Young Girl"
+       class="carousel-card__img"
+       loading="lazy">
+</a>
+                  <a href="http://127.0.0.1:8899/books/978-602-0000-08-8" class="carousel-card">
+  <img src="https://placehold.co/220x340/f5e6c8/333?text=Tuesdays"
+       alt="Tuesdays with Morrie"
+       class="carousel-card__img"
+       loading="lazy">
+</a>
+                  <a href="http://127.0.0.1:8899/books/978-602-0000-09-9" class="carousel-card">
+  <img src="https://placehold.co/220x340/1a3a5c/white?text=Gatsby"
+       alt="The Great Gatsby"
+       class="carousel-card__img"
+       loading="lazy">
+</a>
+                  <a href="http://127.0.0.1:8899/books/978-602-0000-11-2" class="carousel-card">
+  <img src="https://placehold.co/220x340/000000/white?text=Atomic+Habits"
+       alt="Atomic Habits"
+       class="carousel-card__img"
+       loading="lazy">
+</a>
+                  <a href="http://127.0.0.1:8899/books/978-602-0000-12-9" class="carousel-card">
+  <img src="https://placehold.co/220x340/f5c518/333?text=Rich+Dad"
+       alt="Rich Dad Poor Dad"
+       class="carousel-card__img"
+       loading="lazy">
+</a>
+                  <a href="http://127.0.0.1:8899/books/978-602-0000-02-2" class="carousel-card">
+  <img src="https://placehold.co/220x340/6a0dad/white?text=Butterflies"
+       alt="Butterflies"
+       class="carousel-card__img"
+       loading="lazy">
+</a>
+                  <a href="http://127.0.0.1:8899/books/978-602-0000-06-6" class="carousel-card">
+  <img src="https://placehold.co/220x340/e05c2a/white?text=Normal+People"
+       alt="Normal People"
+       class="carousel-card__img"
+       loading="lazy">
+</a>
+                  <a href="http://127.0.0.1:8899/books/978-602-0000-07-7" class="carousel-card">
+  <img src="https://placehold.co/220x340/1a1a1a/white?text=Anne+Frank"
+       alt="The Diary of a Young Girl"
+       class="carousel-card__img"
+       loading="lazy">
+</a>
+                  <a href="http://127.0.0.1:8899/books/978-602-0000-08-8" class="carousel-card">
+  <img src="https://placehold.co/220x340/f5e6c8/333?text=Tuesdays"
+       alt="Tuesdays with Morrie"
+       class="carousel-card__img"
+       loading="lazy">
+</a>
+                  <a href="http://127.0.0.1:8899/books/978-602-0000-09-9" class="carousel-card">
+  <img src="https://placehold.co/220x340/1a3a5c/white?text=Gatsby"
+       alt="The Great Gatsby"
+       class="carousel-card__img"
+       loading="lazy">
+</a>
+                  <a href="http://127.0.0.1:8899/books/978-602-0000-11-2" class="carousel-card">
+  <img src="https://placehold.co/220x340/000000/white?text=Atomic+Habits"
+       alt="Atomic Habits"
+       class="carousel-card__img"
+       loading="lazy">
+</a>
+                  <a href="http://127.0.0.1:8899/books/978-602-0000-12-9" class="carousel-card">
+  <img src="https://placehold.co/220x340/f5c518/333?text=Rich+Dad"
+       alt="Rich Dad Poor Dad"
+       class="carousel-card__img"
+       loading="lazy">
+</a>
+              </div>
+    </div>
+  </section>
+
+  
+  <section class="section-category">
+    <div class="svg-heading-placeholder">
+      <img src="http://127.0.0.1:8899/svg/Book Category.svg" alt="Book Category">
+    </div>
+
+    <div class="category-folder-row">
+              <a href="http://127.0.0.1:8899/books?kategori=JNS-007"
+   class="category-folder">
+
+  <div class="category-folder__visual">
+    <img src="http://127.0.0.1:8899/svg/folder_icon.svg"
+         alt=""
+         class="category-folder__bg">
+    <div class="category-folder__covers">
+              <img src="https://placehold.co/60x90/000000/white?text=A"
+             alt=""
+             class="category-folder__cover category-folder__cover--0">
+              <img src="https://placehold.co/60x90/333333/white?text=B"
+             alt=""
+             class="category-folder__cover category-folder__cover--1">
+              <img src="https://placehold.co/60x90/555555/white?text=C"
+             alt=""
+             class="category-folder__cover category-folder__cover--2">
+          </div>
+  </div>
+
+  <span class="category-folder__name">Self Improvement</span>
+</a>
+              <a href="http://127.0.0.1:8899/books?kategori=JNS-004"
+   class="category-folder">
+
+  <div class="category-folder__visual">
+    <img src="http://127.0.0.1:8899/svg/folder_icon.svg"
+         alt=""
+         class="category-folder__bg">
+    <div class="category-folder__covers">
+              <img src="https://placehold.co/60x90/4a90d9/white?text=D"
+             alt=""
+             class="category-folder__cover category-folder__cover--0">
+              <img src="https://placehold.co/60x90/2c6fad/white?text=E"
+             alt=""
+             class="category-folder__cover category-folder__cover--1">
+              <img src="https://placehold.co/60x90/1a4f8a/white?text=F"
+             alt=""
+             class="category-folder__cover category-folder__cover--2">
+          </div>
+  </div>
+
+  <span class="category-folder__name">Design</span>
+</a>
+              <a href="http://127.0.0.1:8899/books?kategori=JNS-003"
+   class="category-folder">
+
+  <div class="category-folder__visual">
+    <img src="http://127.0.0.1:8899/svg/folder_icon.svg"
+         alt=""
+         class="category-folder__bg">
+    <div class="category-folder__covers">
+              <img src="https://placehold.co/60x90/1a1a1a/white?text=G"
+             alt=""
+             class="category-folder__cover category-folder__cover--0">
+              <img src="https://placehold.co/60x90/2d2d2d/white?text=H"
+             alt=""
+             class="category-folder__cover category-folder__cover--1">
+              <img src="https://placehold.co/60x90/404040/white?text=I"
+             alt=""
+             class="category-folder__cover category-folder__cover--2">
+          </div>
+  </div>
+
+  <span class="category-folder__name">Business</span>
+</a>
+              <a href="http://127.0.0.1:8899/books?kategori=JNS-003"
+   class="category-folder">
+
+  <div class="category-folder__visual">
+    <img src="http://127.0.0.1:8899/svg/folder_icon.svg"
+         alt=""
+         class="category-folder__bg">
+    <div class="category-folder__covers">
+              <img src="https://placehold.co/60x90/f5c518/333?text=J"
+             alt=""
+             class="category-folder__cover category-folder__cover--0">
+              <img src="https://placehold.co/60x90/d4a017/333?text=K"
+             alt=""
+             class="category-folder__cover category-folder__cover--1">
+              <img src="https://placehold.co/60x90/b8860b/white?text=L"
+             alt=""
+             class="category-folder__cover category-folder__cover--2">
+          </div>
+  </div>
+
+  <span class="category-folder__name">Money/Investing</span>
+</a>
+              <a href="http://127.0.0.1:8899/books?kategori=JNS-005"
+   class="category-folder">
+
+  <div class="category-folder__visual">
+    <img src="http://127.0.0.1:8899/svg/folder_icon.svg"
+         alt=""
+         class="category-folder__bg">
+    <div class="category-folder__covers">
+              <img src="https://placehold.co/60x90/cc0000/white?text=M"
+             alt=""
+             class="category-folder__cover category-folder__cover--0">
+              <img src="https://placehold.co/60x90/8b0000/white?text=N"
+             alt=""
+             class="category-folder__cover category-folder__cover--1">
+              <img src="https://placehold.co/60x90/6a0dad/white?text=O"
+             alt=""
+             class="category-folder__cover category-folder__cover--2">
+          </div>
+  </div>
+
+  <span class="category-folder__name">Fiction</span>
+</a>
+          </div>
+  </section>
+
+</div>
+
+  </main>
+
+  <script>
+function bookCarousel() {
+  return {
+    timer: null,
+    speed: 0.5,
+    isDragging: false,
+    startX: 0,
+    scrollLeftStart: 0,
+    wheelTimer: null,
+    init() {
+      this.resume();
+      this.setupDrag();
+    },
+    step() {
+      if (this.isDragging) return;
+      const track = this.$refs.track;
+      track.scrollLeft += this.speed;
+      if (track.scrollLeft >= track.scrollWidth / 3) {
+        track.scrollLeft = 0;
+      }
+    },
+    pause() {
+      if (this.timer) {
+        clearInterval(this.timer);
+        this.timer = null;
+      }
+    },
+    resume() {
+      if (!this.timer) {
+        this.timer = setInterval(() => this.step(), 30);
+      }
+    },
+    setupDrag() {
+      const track = this.$refs.track;
+      let hasMoved = false;
+
+      const onMouseDown = (e) => {
+        this.isDragging = true;
+        hasMoved = false;
+        this.startX = e.pageX - track.offsetLeft;
+        this.scrollLeftStart = track.scrollLeft;
+      };
+
+      const onMouseMove = (e) => {
+        if (!this.isDragging) return;
+        const x = e.pageX - track.offsetLeft;
+        const distance = Math.abs(x - this.startX);
+
+        if (distance > 5) {
+          hasMoved = true;
+          track.classList.add('is-dragging');
+          e.preventDefault();
+          const walk = (x - this.startX) * 2;
+          track.scrollLeft = this.scrollLeftStart - walk;
+        }
+      };
+
+      const onMouseUp = (e) => {
+        if (this.isDragging) {
+          if (hasMoved) {
+            e.preventDefault();
+          }
+          this.isDragging = false;
+          hasMoved = false;
+          track.classList.remove('is-dragging');
+        }
+      };
+
+      track.addEventListener('mousedown', onMouseDown);
+      document.addEventListener('mousemove', onMouseMove);
+      document.addEventListener('mouseup', onMouseUp);
+      track.addEventListener('mouseleave', onMouseUp);
+
+      // Prevent click if dragged
+      track.addEventListener('click', (e) => {
+        if (hasMoved) {
+          e.preventDefault();
+          e.stopPropagation();
+        }
+      }, true);
+    },
+    scrollWheel(event) {
+      this.$refs.track.scrollLeft += event.deltaY || event.deltaX;
+      clearTimeout(this.wheelTimer);
+      this.wheelTimer = setTimeout(() => {
+        // Auto-scroll resumes naturally
+      }, 1000);    }
+  }
+}
+</script>
+
+  <!-- Livewire Scripts -->
+<script src="http://127.0.0.1:8899/livewire-5eeca0a6/livewire.js?id=2d027ffb"   data-csrf="B1OjQhizTrSJlmWBfZc6gKlWHgmA85r3ZRqynxmz" data-module-url="http://127.0.0.1:8899/livewire-5eeca0a6" data-update-uri="http://127.0.0.1:8899/livewire-5eeca0a6/update" data-navigate-once="true"></script>
+</body>
+</html>
+
