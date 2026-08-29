@@ -4,6 +4,7 @@ namespace App\Models;
 
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Builder;
+use Illuminate\Support\Str;
 
 class Buku extends Model
 {
@@ -13,13 +14,30 @@ class Buku extends Model
     protected $keyType = 'string';
 
     protected $fillable = [
-        'isbn', 'judul', 'cover', 'edisi', 'deskripsi_fisik',
+        'isbn', 'judul', 'slug', 'cover', 'edisi', 'deskripsi_fisik',
         'bahasa', 'tersedia', 'id_jenis', 'id_penulis', 'id_penerbit'
     ];
 
     protected $casts = [
         'tersedia' => 'boolean',
     ];
+
+    protected static function boot()
+    {
+        parent::boot();
+
+        static::creating(function ($model) {
+            if (empty($model->slug)) {
+                $model->slug = Str::slug($model->judul) . '-' . $model->isbn;
+            }
+        });
+
+        static::updating(function ($model) {
+            if ($model->isDirty('judul') && empty($model->slug)) {
+                $model->slug = Str::slug($model->judul) . '-' . $model->isbn;
+            }
+        });
+    }
 
     public function jenis()
     {

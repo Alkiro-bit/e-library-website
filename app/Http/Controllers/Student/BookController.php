@@ -23,9 +23,9 @@ class BookController extends Controller
         ]);
     }
 
-    public function show(string $isbn)
+    public function show(string $slug)
     {
-        $book = Buku::with(['penulis', 'penerbit', 'jenis'])->findOrFail($isbn);
+        $book = Buku::with(['penulis', 'penerbit', 'jenis'])->where('slug', $slug)->firstOrFail();
 
         return view('student.books.show', compact('book'));
     }

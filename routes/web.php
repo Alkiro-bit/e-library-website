@@ -20,7 +20,7 @@ Route::post('/logout',[LoginController::class, 'logout'])->name('logout');
 // ── Public routes ─────────────────────────────────────
 Route::get('/', [HomeController::class, 'index'])->name('home');
 Route::get('/books',        [BookController::class, 'index'])->name('books.index');
-Route::get('/books/{isbn}', [BookController::class, 'show'])->name('books.show');
+Route::get('/books/{slug}', [BookController::class, 'show'])->name('books.show');
 
 // ── Student routes ────────────────────────────────────
 Route::middleware(['auth.role:siswa'])->prefix('')->group(function () {
@@ -32,6 +32,7 @@ Route::middleware(['auth.role:siswa'])->prefix('')->group(function () {
 // ── Admin routes ──────────────────────────────────────
 Route::middleware(['auth.role:petugas'])->prefix('admin')->name('admin.')->group(function () {
     Route::get('/dashboard', [DashboardController::class, 'index'])->name('dashboard');
+    Route::get('/loans', [LoanController::class, 'index'])->name('loans.index');
 
     Route::get('/books',           [BookManagementController::class, 'index'])->name('books.index');
     Route::get('/books/create',    [BookManagementController::class, 'create'])->name('books.create');

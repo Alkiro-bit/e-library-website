@@ -1,7 +1,7 @@
 {{-- resources/views/components/book-grid-card.blade.php --}}
 @props(['book'])
 
-<a href="{{ route('books.show', $book['isbn']) }}" class="book-grid-card">
+<a href="{{ route('books.show', $book['slug'] ?? $book['isbn']) }}" class="book-grid-card">
   <img src="{{ $book['cover'] }}"
        alt="{{ $book['judul'] }}"
        class="book-grid-card__img"

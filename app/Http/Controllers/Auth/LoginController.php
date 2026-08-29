@@ -28,18 +28,27 @@ class LoginController extends Controller
             'role'       => ['required', 'in:siswa,petugas'],
         ]);
 
+        \Log::info('[Login] Attempt', [
+            'identifier' => $credentials['identifier'],
+            'role' => $credentials['role'],
+        ]);
+
         if ($credentials['role'] === 'siswa') {
             if (Auth::guard('anggota')->attempt(['nis' => $credentials['identifier'], 'password' => $credentials['password']])) {
                 $request->session()->regenerate();
+                \Log::info('[Login] Siswa success', ['user' => Auth::guard('anggota')->user()]);
                 return redirect()->intended(route('home'));
             }
+            \Log::warning('[Login] Siswa failed');
         }
 
         if ($credentials['role'] === 'petugas') {
             if (Auth::guard('pegawai')->attempt(['id_pegawai' => $credentials['identifier'], 'password' => $credentials['password']])) {
                 $request->session()->regenerate();
+                \Log::info('[Login] Pegawai success', ['user' => Auth::guard('pegawai')->user()]);
                 return redirect()->intended(route('admin.dashboard'));
             }
+            \Log::warning('[Login] Pegawai failed');
         }
 
         return back()->withErrors([

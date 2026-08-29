@@ -18,7 +18,7 @@ class PegawaiSeeder extends Seeder
             Pegawai::create([
                 'id_pegawai' => $p['id_pegawai'],
                 'nama'       => $p['nama'],
-                'password'   => $p['password'],
+                'password'   => bcrypt($p['password']),
             ]);
         }
     }

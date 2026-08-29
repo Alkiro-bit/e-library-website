@@ -1191,21 +1191,607 @@ Page padding: 40px horizontal, 32px top
 
 ## Admin Dashboard
 **View:** `resources/views/admin/dashboard.blade.php`
+**Route:** `GET /admin/dashboard`
 **Layout:** `layouts/admin.blade.php`
 
-- Stats cards row: Total Dipinjam, Total Terlambat, Total Buku
-- Active loans table: Nama, Kelas, Judul, Batas Kembali, Sisa Waktu, Status
-- Sisa Waktu column: JS countdown per row
-- Overdue rows: highlighted red background
+### Header (Admin)
+Same `components.header` structure but admin nav links:
+- Dashboard | Books | Requests
+- Right: Logout form (POST `/logout`)
+- No greeting text
+
+### Visual Layout
+
+```
+Page padding: 40px horizontal, 32px top
+Background SVG pattern fixed z-index:0
+
+[SVG Heading]
+  Asset: heading_dashboard.svg
+  Height: 48px, margin-bottom: 32px
+
+[Stats Row — 3 cards, gap 24px]
+  
+  Card 1 (Total Books):
+    Bg: #141DFE, Color: white
+    Padding: 24px, Radius: 16px
+    Icon: books-stack.svg (top-right, opacity 0.3)
+    Label: "Total Books" (14px, rgba(255,255,255,0.8))
+    Number: "456" (48px Bold)
+    Subtext: "15 new books this month" (12px, rgba(255,255,255,0.7))
+
+  Card 2 (Active User):
+    Bg: white, Border: 1px solid #E0E0E0
+    Same dimensions as Card 1
+    Icon: user-icon.svg
+    Label: "Active User" (14px, #9E9E9E)
+    Number: "28" (48px Bold, #000)
+    Subtext: "8 new user this month" (12px, #9E9E9E)
+
+  Card 3 (Overdue Books):
+    Bg: white, Border: 1px solid #E0E0E0
+    Same dimensions
+    Icon: alert-icon.svg
+    Label: "Overdue Books" (14px, #9E9E9E)
+    Number: "7" (48px Bold, #141DFE)
+    Subtext: "2 overdue books this month" (12px, #9E9E9E)
+
+[Recent Loaner Section]
+  [SVG Heading: heading_recent_loaner.svg, margin-bottom: 24px]
+
+  [Table Card]
+    Bg: white, Radius: 16px, Shadow: var(--shadow-card)
+    
+    Header Row:
+      Padding: 16px 24px, Border-bottom: 1px solid #E0E0E0
+      Columns: NIS(1) | Name(2) | Class(1.5) | Books(3) | Status(1.5) | Menu(0.5)
+      Font: 14px Regular, #9E9E9E
+
+    Data Rows:
+      Padding: 20px 24px, Border-bottom: 1px solid #E0E0E0
+      Hover: #FAFAFA
+      
+      Books Cell: flex gap 12px
+        Thumb: 40×56px, radius 4px
+        Title: 14px Bold, Author: 13px Regular #9E9E9E
+      
+      Status Badges:
+        Loaning: bg #FFF3E0, text #FF8400
+        Loaned:  bg #E8F5E9, text #00C853
+        Late:    bg #FFEBEE, text #FF0034
+        Pill shape, 13px SemiBold, padding 6px 16px
+      
+      Menu: Hamburger , Alpine dropdown
+```
+
+### Controller
+```php
+public function index()
+{
+    return view('admin.dashboard', [
+        'totalBooks'       => Buku::count(),
+        'newBooksMonth'    => Buku::whereMonth('created_at', now()->month)->count(),
+        'activeUsers'      => Anggota::where('status','aktif')->count(),
+        'newUsersMonth'    => Anggota::whereMonth('created_at', now()->month)->count(),
+        'overdueBooks'     => Peminjaman::where('status','terlambat')->whereMonth('updated_at', now()->month)->count(),
+        'overdueMonth'     => Peminjaman::where('status','terlambat')->whereMonth('updated_at', now()->month)->count(),
+        'recentLoans'      => Peminjaman::with(['anggota','buku'])->orderByDesc('waktu_pengajuan')->limit(10)->get(),
+    ]);
+}
+```
+
+### CSS (`public/css/pages/admin-dashboard.css`)
+```css
+.admin-dashboard { padding: var(--space-xl) var(--space-lg); max-width: 1280px; margin: 0 auto; position: relative; z-index: 1; }
+.stats-row { display: flex; gap: 24px; margin-bottom: var(--space-xxl); flex-wrap: wrap; }
+.stat-card { flex: 1; min-width: 260px; padding: 24px; border-radius: var(--radius-lg); position: relative; }
+.stat-card--primary { background: var(--color-primary); color: white; }
+.stat-card--default { background: white; border: 1px solid var(--color-border); }
+.stat-card__icon { position: absolute; top: 16px; right: 16px; width: 48px; height: 48px; opacity: 0.3; }
+.stat-card__label { font-size: var(--text-md); margin-bottom: 8px; }
+.stat-card--primary .stat-card__label { color: rgba(255,255,255,0.8); }
+.stat-card--default .stat-card__label { color: var(--color-muted); }
+.stat-card__number { font-size: 48px; font-weight: 700; line-height: 1; margin-bottom: 8px; }
+.stat-card__subtext { font-size: var(--text-xs); opacity: 0.7; }
+.recent-loaner-table { background: white; border-radius: var(--radius-lg); box-shadow: var(--shadow-card); overflow: hidden; }
+.recent-loaner-header { display: flex; padding: 16px 24px; border-bottom: 1px solid var(--color-border); }
+.recent-loaner-row { display: flex; padding: 20px 24px; border-bottom: 1px solid var(--color-border); }
+.recent-loaner-row:hover { background: #FAFAFA; }
+.badge-loaning { background: #FFF3E0; color: #FF8400; }
+.badge-loaned { background: #E8F5E9; color: #00C853; }
+.badge-late { background: #FFEBEE; color: #FF0034; }
+@media (max-width: 768px) { .stats-row { flex-direction: column; } .recent-loaner-header { display: none; } }
+```
+
+### Blade Skeleton
+```blade
+@extends('layouts.admin')
+@section('title', 'Dashboard')
+@push('styles') <link rel="stylesheet" href="{{ asset('css/pages/admin-dashboard.css') }}"> @endpush
+
+@section('content')
+<div class="admin-dashboard">
+  <div class="svg-heading-placeholder" style="margin-bottom: 32px;">
+    <img src="{{ asset('svg/heading_dashboard.svg') }}" alt="Dashboard">
+  </div>
+
+  <div class="stats-row">
+    <div class="stat-card stat-card--primary">
+      <img src="{{ asset('svg/icon_books.svg') }}" class="stat-card__icon">
+      <div class="stat-card__label">Total Books</div>
+      <div class="stat-card__number">{{ $totalBooks }}</div>
+      <div class="stat-card__subtext">{{ $newBooksMonth }} new books this month</div>
+    </div>
+    <div class="stat-card stat-card--default">
+      <img src="{{ asset('svg/icon_user.svg') }}" class="stat-card__icon">
+      <div class="stat-card__label">Active User</div>
+      <div class="stat-card__number">{{ $activeUsers }}</div>
+      <div class="stat-card__subtext">{{ $newUsersMonth }} new user this month</div>
+    </div>
+    <div class="stat-card stat-card--default">
+      <img src="{{ asset('svg/icon_alert.svg') }}" class="stat-card__icon">
+      <div class="stat-card__label">Overdue Books</div>
+      <div class="stat-card__number">{{ $overdueBooks }}</div>
+      <div class="stat-card__subtext">{{ $overdueMonth }} overdue books this month</div>
+    </div>
+  </div>
+
+  <div class="svg-heading-placeholder" style="margin-bottom: 24px;">
+    <img src="{{ asset('svg/heading_recent_loaner.svg') }}" alt="Recent Loaner">
+  </div>
+
+  <div class="recent-loaner-table">
+    <div class="recent-loaner-header">
+      <div class="recent-loaner-col-nis">NIS</div>
+      <div class="recent-loaner-col-name">Name</div>
+      <div class="recent-loaner-col-class">Class</div>
+      <div class="recent-loaner-col-books">Books</div>
+      <div class="recent-loaner-col-status">Status</div>
+      <div class="recent-loaner-col-menu"></div>
+    </div>
+    @forelse($recentLoans as $loan)
+    <div class="recent-loaner-row">
+      <div class="recent-loaner-col-nis">{{ $loan->anggota->nis }}</div>
+      <div class="recent-loaner-col-name">{{ $loan->anggota->nama_lengkap }}</div>
+      <div class="recent-loaner-col-class">{{ $loan->anggota->kelas }}</div>
+      <div class="recent-loaner-col-books">
+        <img src="{{ $loan->buku->cover }}" class="book-thumb">
+        <div><div class="book-title">{{ $loan->buku->judul }}</div><div class="book-author">{{ $loan->buku->penulis->nama }}</div></div>
+      </div>
+      <div class="recent-loaner-col-status"><span class="badge badge-{{ $loan->status }}">{{ ucfirst($loan->status) }}</span></div>
+      <div class="recent-loaner-col-menu"><button x-data="{open:false}" @click="open=!open">≡</button></div>
+    </div>
+    @empty
+    <div class="empty-state">No recent loans</div>
+    @endforelse
+  </div>
+</div>
+@endsection
+```
 
 ---
 
 ## Admin Books (CRUD)
-**Views:** `admin/books/index.blade.php`, `create.blade.php`, `edit.blade.php`
+**Views:** `resources/views/admin/books/index.blade.php`, `create.blade.php`, `edit.blade.php`
+**Routes:** 
+- `GET /admin/books` → index
+- `GET /admin/books/create` → create form
+- `POST /admin/books` → store
+- `GET /admin/books/{isbn}/edit` → edit form (pre-filled)
+- `PUT /admin/books/{isbn}` → update
+- `DELETE /admin/books/{isbn}` → destroy
 
-index: DataTable — ISBN, Judul, Penulis, Tersedia, [Edit] [Delete]
-Delete: confirmation via Alpine.js modal (no page reload)
-create/edit: form with all book fields + cover URL input (real upload later)
+### Index Page Layout
+
+```
+Page padding: 40px horizontal, 32px top
+Background SVG pattern fixed z-index:0
+
+[SVG Heading: heading_new_books_added.svg]
+  Height: 48px, margin-bottom: 32px
+
+[New Books Carousel]
+  Display: flex, gap: 24px, overflow-x: auto
+  Padding-bottom: 24px
+  
+  Book cover cards:
+    Width: 180px, height: 270px
+    Border-radius: 12px
+    Box-shadow: var(--shadow-carousel)
+    Object-fit: cover
+    Sorted by created_at DESC
+
+[Recently Added Table]
+  [SVG Heading: heading_recently_added.svg, margin-bottom: 24px]
+  
+  Card: bg white, radius 16px, shadow var(--shadow-card)
+  
+  Header row:
+    Padding: 16px 24px, border-bottom: 1px solid #E0E0E0
+    Columns: Buku(3) | By(1.5) | Time(1.5) | Menu(0.5)
+    Font: 14px Regular, #9E9E9E
+  
+  Data rows:
+    Padding: 20px 24px, border-bottom: 1px solid #E0E0E0
+    
+    Buku cell: flex gap 12px
+      Thumb: 40×56px, radius 4px
+      Title: 14px Bold, Author: 13px Regular #9E9E9E
+    
+    By cell: admin name from session, 14px Regular
+    Time cell: "3 August 2026, 08.32", 14px Regular
+    
+    Menu: hamburger ≡, Alpine dropdown
+      - Edit (link to /admin/books/{isbn}/edit)
+      - Delete (triggers confirm modal)
+
+[FAB Button]
+  Position: fixed, bottom: 32px, right: 32px
+  Size: 64×64px, border-radius: 50%
+  Background: var(--color-primary) #141DFE
+  Icon: "+" white, 32px
+  Shadow: var(--shadow-carousel)
+  Link: /admin/books/create
+```
+
+### Create/Edit Form Layout
+
+```
+Route: GET /admin/books/create (or /admin/books/{isbn}/edit)
+Layout: admin.blade.php
+
+[SVG Heading: heading_add_new_book.svg]
+  Height: 48px, margin-bottom: 32px
+
+[Form Card]
+  Background: white, radius: 16px, shadow: var(--shadow-card)
+  Padding: 40px
+  Display: flex, gap: 48px
+  
+  LEFT COLUMN (Cover Upload):
+    Width: 320px, flex-shrink: 0
+    
+    Upload area:
+      Background: #E8E8E8
+      Border-radius: 12px
+      Min-height: 400px
+      Display: flex, flex-direction: column
+      Align-items: center, justify-content: center
+      
+      Icon: image icon (gray)
+      Text: "Add Book Cover"
+        Font: Poppins SemiBold 16px, #555
+      Subtext: "Drop an image or browse it from your computer"
+        Font: Poppins Regular 13px, #9E9E9E
+      
+      Hidden file input: accept="image/*"
+      
+      After upload: preview image fills area
+      
+  RIGHT COLUMN (Form Fields):
+    Flex: 1
+    
+    Heading: "Book Detail"
+      Font: Poppins Bold 28px, #000
+      Margin-bottom: 24px
+    
+    Field layout:
+      Label: Poppins Regular 14px, #000, margin-bottom: 6px
+      Input: pill shape, border: 1px solid #E0E0E0, padding: 14px 20px
+        Font: Poppins Regular 14px, #000
+        Placeholder: "Insert"
+      
+      Row 1: Title (full width)
+      Row 2: Author (50%) | Genre (50%), gap: 16px
+      Row 3: Edition (50%) | Publisher (50%), gap: 16px
+      Row 4: Physical Description (50%) | ISBN (50%), gap: 16px
+      Row 5: Subject (50%) | Language (50%), gap: 16px
+    
+    Submit button:
+      Width: 100%, height: 52px
+      Background: var(--color-primary) #141DFE
+      Color: white, font: Poppins Bold 16px
+      Border-radius: 12px
+      Margin-top: 24px
+      Label: "Add Book" (or "Save Changes" for edit)
+```
+
+### Success Modal
+
+```
+Trigger: POST/PUT success → redirect with $success flag
+
+Overlay: rgba(0,0,0,0.35), full screen, z-index: 150
+
+Modal card:
+  Background: white
+  Radius: 16px
+  Padding: 48px 40px
+  Width: 420px
+  Centered
+  
+  Checkmark icon:
+    SVG check, color: var(--color-primary)
+    Size: 80px
+    Margin-bottom: 16px
+  
+  Heading: "Succeed!"
+    Font: Poppins Bold 28px, var(--color-primary)
+    Text-align: center
+    Margin-bottom: 16px
+  
+  Quote:
+    Italic, Poppins Regular 15px, #555
+    "A room without books is like a body without a soul."
+    "- Marcus Tullius Cicero"
+    Text-align: center
+    Margin-bottom: 28px
+  
+  Close button:
+    Width: 100%, height: 52px
+    Background: var(--color-primary)
+    Color: white, font: Poppins Bold 15px
+    Border-radius: 12px
+    Redirects to /admin/books
+```
+
+### Controller
+```php
+// Admin/BookManagementController@index
+public function index()
+{
+    $newBooks = Buku::with('penulis')->orderByDesc('created_at')->limit(10)->get();
+    $recentAdds = Buku::with(['penulis', 'admin'])->orderByDesc('created_at')->limit(10)->get();
+    
+    return view('admin.books.index', compact('newBooks', 'recentAdds'));
+}
+
+// Admin/BookManagementController@create
+public function create()
+{
+    return view('admin.books.create');
+}
+
+// Admin/BookManagementController@store
+public function store(Request $request)
+{
+    $validated = $request->validate([
+        'judul' => 'required|string|max:255',
+        'penulis_id' => 'required|exists:penulis,id',
+        'genre_id' => 'required|exists:genres,id',
+        'edisi' => 'nullable|string',
+        'penerbit' => 'nullable|string',
+        'deskripsi_fisik' => 'nullable|string',
+        'isbn' => 'required|string|unique:buku,isbn',
+        'subjek_id' => 'required|exists:subjeks,id',
+        'bahasa' => 'required|string',
+        'cover' => 'nullable|image|mimes:jpg,png,jpeg|max:2048',
+    ]);
+    
+    // ponytail: file upload temp, integrate DB + proper storage path later
+    $coverPath = null;
+    if ($request->hasFile('cover')) {
+        $coverPath = $request->file('cover')->store('covers', 'public');
+    }
+    
+    Buku::create(array_merge($validated, [
+        'cover' => $coverPath,
+        'admin_nis' => session('user.id'),
+    ]));
+    
+    return redirect()->route('admin.books.index')->with('success', true);
+}
+
+// Admin/BookManagementController@edit
+public function edit(string $isbn)
+{
+    $book = Buku::with('penulis')->findOrFail($isbn);
+    return view('admin.books.edit', compact('book'));
+}
+
+// Admin/BookManagementController@update
+public function update(Request $request, string $isbn)
+{
+    $book = Buku::findOrFail($isbn);
+    // similar validation + update logic
+    $book->update($validated);
+    return redirect()->route('admin.books.index')->with('success', true);
+}
+
+// Admin/BookManagementController@destroy
+public function destroy(string $isbn)
+{
+    Buku::destroy($isbn);
+    return back()->with('deleted', true);
+}
+```
+
+### CSS (`public/css/pages/admin-books.css`)
+```css
+.admin-books-page { padding: var(--space-xl) var(--space-lg); max-width: 1280px; margin: 0 auto; position: relative; z-index: 1; }
+.new-books-carousel { display: flex; gap: 24px; overflow-x: auto; padding-bottom: 24px; }
+.new-books-carousel img { width: 180px; height: 270px; object-fit: cover; border-radius: var(--radius-md); box-shadow: var(--shadow-carousel); flex-shrink: 0; }
+.recently-added-table { background: white; border-radius: var(--radius-lg); box-shadow: var(--shadow-card); overflow: hidden; margin-top: 32px; }
+.recently-added-header { display: flex; padding: 16px 24px; border-bottom: 1px solid var(--color-border); }
+.recently-added-row { display: flex; padding: 20px 24px; border-bottom: 1px solid var(--color-border); }
+.recently-added-row:hover { background: #FAFAFA; }
+.fab-add { position: fixed; bottom: 32px; right: 32px; width: 64px; height: 64px; border-radius: 50%; background: var(--color-primary); color: white; display: flex; align-items: center; justify-content: center; font-size: 32px; box-shadow: var(--shadow-carousel); text-decoration: none; }
+.book-form-card { background: white; border-radius: var(--radius-lg); box-shadow: var(--shadow-card); padding: 40px; display: flex; gap: 48px; margin-top: 32px; }
+.cover-upload-area { width: 320px; min-height: 400px; background: #E8E8E8; border-radius: var(--radius-md); display: flex; flex-direction: column; align-items: center; justify-content: center; cursor: pointer; }
+.cover-upload-area img { width: 100%; height: 100%; object-fit: cover; border-radius: var(--radius-md); }
+.form-input-pill { border: 1px solid var(--color-border); border-radius: var(--radius-pill); padding: 14px 20px; font-size: var(--text-md); font-family: var(--font-base); width: 100%; }
+.btn-submit-book { width: 100%; height: 52px; background: var(--color-primary); color: white; border: none; border-radius: var(--radius-md); font-size: var(--text-base); font-weight: 700; font-family: var(--font-base); cursor: pointer; margin-top: 24px; }
+.success-modal-overlay { position: fixed; inset: 0; background: rgba(0,0,0,0.35); z-index: 150; display: flex; align-items: center; justify-content: center; }
+.success-modal-card { background: white; border-radius: var(--radius-lg); padding: 48px 40px; width: 420px; text-align: center; }
+@media (max-width: 768px) { .book-form-card { flex-direction: column; } .cover-upload-area { width: 100%; } }
+```
+
+### Blade Skeletons
+```blade
+{{-- index.blade.php --}}
+@extends('layouts.admin')
+@section('title', 'Manage Books')
+@push('styles') <link rel="stylesheet" href="{{ asset('css/pages/admin-books.css') }}"> @endpush
+
+@section('content')
+<div class="admin-books-page">
+  <div class="svg-heading-placeholder" style="margin-bottom: 32px;">
+    <img src="{{ asset('svg/heading_new_books_added.svg') }}" alt="New Books Added">
+  </div>
+
+  <div class="new-books-carousel">
+    @foreach($newBooks as $book)
+      <img src="{{ $book->cover ? Storage::url($book->cover) : asset('img/default-cover.jpg') }}" alt="{{ $book->judul }}">
+    @endforeach
+  </div>
+
+  <div class="svg-heading-placeholder" style="margin-bottom: 24px;">
+    <img src="{{ asset('svg/heading_recently_added.svg') }}" alt="Recently Added">
+  </div>
+
+  <div class="recently-added-table">
+    <div class="recently-added-header">
+      <div class="col-buku">Buku</div>
+      <div class="col-by">By</div>
+      <div class="col-time">Time</div>
+      <div class="col-menu"></div>
+    </div>
+    @forelse($recentAdds as $book)
+    <div class="recently-added-row">
+      <div class="col-buku">
+        <img src="{{ $book->cover ? Storage::url($book->cover) : asset('img/default-cover.jpg') }}" class="book-thumb">
+        <div><div class="book-title">{{ $book->judul }}</div><div class="book-author">{{ $book->penulis->nama }}</div></div>
+      </div>
+      <div class="col-by">{{ $book->admin->nama ?? 'Admin' }}</div>
+      <div class="col-time">{{ $book->created_at->format('j F Y, H.i') }}</div>
+      <div class="col-menu">
+        <button x-data="{open:false}" @click="open=!open" class="menu-btn">≡
+          <div x-show="open" class="dropdown">
+            <a href="{{ route('admin.books.edit', $book->isbn) }}">Edit</a>
+            <form method="POST" action="{{ route('admin.books.destroy', $book->isbn) }}" @submit.prevent="$confirm('Delete this book?') && this.submit()">
+              @csrf @method('DELETE')
+              <button type="submit">Delete</button>
+            </form>
+          </div>
+        </button>
+      </div>
+    </div>
+    @empty
+    <div class="empty-state">No books added yet</div>
+    @endforelse
+  </div>
+
+  <a href="{{ route('admin.books.create') }}" class="fab-add">+</a>
+</div>
+
+{{-- Success modal --}}
+@if(session('success'))
+<div class="success-modal-overlay" x-data="{show:true}" x-show="show">
+  <div class="success-modal-card">
+    <svg class="checkmark" viewBox="0 0 24 24"><path d="M9 16.17L4.83 12l-1.42 1.41L9 19 21 7l-1.41-1.41z"/></svg>
+    <h2>Succeed!</h2>
+    <p class="quote">"A room without books is like a body without a soul."<br>- Marcus Tullius Cicero</p>
+    <a href="{{ route('admin.books.index') }}" class="btn-close">Close</a>
+  </div>
+</div>
+@endif
+@endsection
+
+{{-- create.blade.php / edit.blade.php --}}
+@extends('layouts.admin')
+@section('title', $book ? 'Edit Book' : 'Add New Book')
+@push('styles') <link rel="stylesheet" href="{{ asset('css/pages/admin-books.css') }}"> @endpush
+
+@section('content')
+<div class="admin-books-page">
+  <div class="svg-heading-placeholder" style="margin-bottom: 32px;">
+    <img src="{{ asset('svg/heading_add_new_book.svg') }}" alt="Add New Book">
+  </div>
+
+  <div class="book-form-card">
+    <div class="cover-upload-area" x-data="{preview:null}" @click="$refs.file.click()" @drop.prevent="handleDrop($event)" @dragover.prevent>
+      <template x-if="!preview">
+        <div>
+          <svg class="icon" width="32" height="32" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path d="M4 16l4.586-4.586a2 2 0 012.828 0L16 16m-2-2l1.586-1.586a2 2 0 012.828 0L20 14m-6-6h.01M6 20h12a2 2 0 002-2V6a2 2 0 00-2-2H6a2 2 0 00-2 2v12a2 2 0 002 2z"/></svg>
+          <div>Add Book Cover</div>
+          <small>Drop an image or browse it from your computer</small>
+        </div>
+      </template>
+      <img x-show="preview" :src="preview">
+      <input type="file" x-ref="file" class="hidden" accept="image/*" @change="preview=URL.createObjectURL($event.target.files[0])">
+    </div>
+
+    <form method="POST" action="{{ $book ? route('admin.books.update', $book->isbn) : route('admin.books.store') }}" enctype="multipart/form-data" class="form-fields">
+      @csrf
+      @if($book) @method('PUT') @endif
+
+      <h2>Book Detail</h2>
+
+      <label>Title</label>
+      <input class="form-input-pill" name="judul" value="{{ old('judul', $book->judul ?? '') }}" placeholder="Insert">
+
+      <div class="row-2">
+        <div>
+          <label>Author</label>
+          <select class="form-input-pill" name="penulis_id">
+            @foreach(Penulis::all() as $p)
+              <option value="{{ $p->id }}" {{ ($book->penulis_id ?? '') == $p->id ? 'selected' : '' }}>{{ $p->nama }}</option>
+            @endforeach
+          </select>
+        </div>
+        <div>
+          <label>Genre</label>
+          <select class="form-input-pill" name="genre_id">
+            @foreach(Genre::all() as $g)
+              <option value="{{ $g->id }}" {{ ($book->genre_id ?? '') == $g->id ? 'selected' : '' }}>{{ $g->nama }}</option>
+            @endforeach
+          </select>
+        </div>
+      </div>
+
+      <div class="row-2">
+        <div>
+          <label>Edition</label>
+          <input class="form-input-pill" name="edisi" value="{{ old('edisi', $book->edisi ?? '') }}" placeholder="Insert">
+        </div>
+        <div>
+          <label>Publisher</label>
+          <input class="form-input-pill" name="penerbit" value="{{ old('penerbit', $book->penerbit ?? '') }}" placeholder="Insert">
+        </div>
+      </div>
+
+      <div class="row-2">
+        <div>
+          <label>Physical Description</label>
+          <input class="form-input-pill" name="deskripsi_fisik" value="{{ old('deskripsi_fisik', $book->deskripsi_fisik ?? '') }}" placeholder="Insert">
+        </div>
+        <div>
+          <label>ISBN</label>
+          <input class="form-input-pill" name="isbn" value="{{ old('isbn', $book->isbn ?? '') }}" placeholder="Insert" {{ $book ? 'readonly' : '' }}>
+        </div>
+      </div>
+
+      <div class="row-2">
+        <div>
+          <label>Subject</label>
+          <select class="form-input-pill" name="subjek_id">
+            @foreach(Subjek::all() as $s)
+              <option value="{{ $s->id }}" {{ ($book->subjek_id ?? '') == $s->id ? 'selected' : '' }}>{{ $s->nama }}</option>
+            @endforeach
+          </select>
+        </div>
+        <div>
+          <label>Language</label>
+          <input class="form-input-pill" name="bahasa" value="{{ old('bahasa', $book->bahasa ?? '') }}" placeholder="Insert">
+        </div>
+      </div>
+
+      <button type="submit" class="btn-submit-book">{{ $book ? 'Save Changes' : 'Add Book' }}</button>
+    </form>
+  </div>
+</div>
+@endsection
+```
 
 ---
 

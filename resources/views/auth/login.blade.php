@@ -40,7 +40,7 @@
 
             <button type="button"
                     class="role-toggle__btn role-toggle__btn--pegawai"
-                    data-role="pegawai"
+                  data-role="petugas"
                     role="radio"
                     aria-checked="false"
                     tabindex="0">
@@ -115,7 +115,7 @@
           roleInput.value = btn.dataset.role;
 
           // Update label & placeholder
-          if (btn.dataset.role === 'pegawai') {
+          if (btn.dataset.role === 'petugas') {
             label.textContent = 'ID';
             input.placeholder = 'Insert ID';
           } else {

@@ -4,72 +4,82 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>@yield('title', 'Admin')</title>
+  <title>@yield('title', 'Admin Dashboard') - e-LiBraRy</title>
   <link rel="icon" type="image/svg+xml" href="{{ asset('assets/logo.svg') }}">
-  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&display=swap" rel="stylesheet">
+
+  {{-- Google Fonts --}}
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+  {{-- Global CSS --}}
   <link rel="stylesheet" href="{{ asset('css/app.css') }}">
-  <link rel="stylesheet" href="{{ asset('css/pages/admin-dashboard.css') }}">
+  <link rel="stylesheet" href="{{ asset('css/components/header.css') }}">
+  <link rel="stylesheet" href="{{ asset('css/components/loader.css') }}">
+
+  {{-- Page-specific CSS --}}
   @stack('styles')
+
+  {{-- Alpine.js stores --}}
+  <script src="{{ asset('js/toast-store.js') }}"></script>
+
+  {{-- Alpine.js --}}
   <script defer src="https://cdn.jsdelivr.net/npm/alpinejs@3.x.x/dist/cdn.min.js"></script>
 </head>
-<body class="admin-layout">
+<body>
 
-  <div class="admin-wrapper">
+  {{-- Global Toast Notification --}}
+  <x-toast-notification />
 
-    {{-- Header --}}
-    <header class="admin-header">
-      <div class="header-inner">
-        <div class="header-left">
-          <img src="{{ asset('assets/logo.svg') }}" alt="e-LiBraRy" width="120" height="36">
-          <span class="header-title">Admin Panel</span>
-        </div>
-        <div class="header-right">
-          <form method="POST" action="{{ route('logout') }}" class="logout-form">
-            @csrf
-            <button type="submit" class="btn-logout">
-              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                <path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"></path>
-                <polyline points="16 17 21 12 16 7"></polyline>
-                <line x1="21" y1="12" x2="9" y2="12"></line>
-              </svg>
-              <span>Logout</span>
-            </button>
-          </form>
-        </div>
+  {{-- Page Loader --}}
+  <x-loader />
+
+  {{-- Admin Top Header --}}
+  <header class="app-header">
+    <div class="header-inner">
+      {{-- Logo --}}
+      <a href="{{ route('admin.dashboard') }}" class="header-logo">
+        <img src="{{ asset('assets/logo.svg') }}" alt="e-LiBraRy" width="120" height="36">
+      </a>
+
+      {{-- Nav links --}}
+      <nav class="header-nav">
+        @php
+          $activeSection = match(true) {
+              request()->routeIs('admin.dashboard') => 'dashboard',
+              request()->routeIs('admin.books.*')   => 'books',
+              request()->routeIs('admin.requests.*')=> 'requests',
+              default                               => null,
+          };
+        @endphp
+
+        <a href="{{ route('admin.dashboard') }}"
+           class="nav-link {{ $activeSection === 'dashboard' ? 'active' : '' }}">
+          Dashboard
+        </a>
+        <a href="{{ route('admin.books.index') }}"
+           class="nav-link {{ $activeSection === 'books' ? 'active' : '' }}">
+          Books
+        </a>
+        <a href="{{ route('admin.requests.index') }}"
+           class="nav-link {{ $activeSection === 'requests' ? 'active' : '' }}">
+          Requests
+        </a>
+      </nav>
+
+      {{-- Right: Logout --}}
+      <div class="header-right">
+        <form action="{{ route('logout') }}" method="POST" class="d-inline">
+          @csrf
+          <button type="submit" class="btn-logout">Logout</button>
+        </form>
       </div>
-    </header>
-
-    <div class="admin-wrapper-inner">
-
-      {{-- Sidebar --}}
-      <aside class="admin-sidebar">
-        <div class="sidebar-logo">
-          <img src="{{ asset('assets/logo.svg') }}" alt="e-LiBraRy" width="120">
-        </div>
-        <nav class="sidebar-nav">
-          <a href="{{ route('admin.dashboard') }}"
-             class="sidebar-link {{ request()->routeIs('admin.dashboard') ? 'active' : '' }}">
-            Dashboard
-          </a>
-          <a href="{{ route('admin.books.index') }}"
-             class="sidebar-link {{ request()->routeIs('admin.books.*') ? 'active' : '' }}">
-            Books
-          </a>
-          <a href="{{ route('admin.requests.index') }}"
-             class="sidebar-link {{ request()->routeIs('admin.requests.*') ? 'active' : '' }}">
-            Requests
-          </a>
-        </nav>
-      </aside>
-
-      {{-- Main content --}}
-      <div class="admin-main">
-        @yield('content')
-      </div>
-
     </div>
+  </header>
 
-  </div>
+  {{-- Page Content --}}
+  <main>
+    @yield('content')
+  </main>
 
   @stack('scripts')
 </body>
