@@ -60,7 +60,7 @@
 function bookCarousel() {
   return {
     timer: null,
-    speed: 0.5,
+    speed: 0.8,
     isDragging: false,
     startX: 0,
     scrollLeftStart: 0,

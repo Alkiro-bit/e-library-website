@@ -1623,7 +1623,13 @@ public function destroy(string $isbn)
 .btn-submit-book { width: 100%; height: 52px; background: var(--color-primary); color: white; border: none; border-radius: var(--radius-md); font-size: var(--text-base); font-weight: 700; font-family: var(--font-base); cursor: pointer; margin-top: 24px; }
 .success-modal-overlay { position: fixed; inset: 0; background: rgba(0,0,0,0.35); z-index: 150; display: flex; align-items: center; justify-content: center; }
 .success-modal-card { background: white; border-radius: var(--radius-lg); padding: 48px 40px; width: 420px; text-align: center; }
-@media (max-width: 768px) { .book-form-card { flex-direction: column; } .cover-upload-area { width: 100%; } }
+.success-modal-card .checkmark { width: 80px; height: 80px; color: var(--color-primary); margin-bottom: 16px; }
+.success-modal-card h2 { font-size: 28px; font-weight: 700; color: var(--color-primary); margin-bottom: 16px; }
+.success-modal-card .quote { font-style: italic; font-size: 15px; color: #555; margin-bottom: 28px; line-height: 1.6; }
+.success-modal-card .btn-close { display: block; width: 100%; height: 52px; line-height: 52px; background: var(--color-primary); color: white; border: none; border-radius: var(--radius-md); font-size: var(--text-base); font-weight: 700; font-family: var(--font-base); text-decoration: none; transition: opacity 0.15s; }
+.success-modal-card .btn-close:hover { opacity: 0.88; }
+.cover-upload-area img { width: 100%; height: 100%; object-fit: cover; border-radius: var(--radius-md); }
+@media (max-width: 768px) { .book-form-card { flex-direction: column; } .cover-upload-area { width: 100%; min-height: 300px; } }
 ```
 
 ### Blade Skeletons

@@ -5,6 +5,8 @@ namespace App\Http\Controllers\Admin;
 use App\Http\Controllers\Controller;
 use App\Models\Buku;
 use App\Models\Jenis;
+use App\Models\Penulis;
+use App\Models\Penerbit;
 use Illuminate\Http\Request;
 
 class BookManagementController extends Controller
@@ -12,14 +14,17 @@ class BookManagementController extends Controller
     public function index()
     {
         return view('admin.books.index', [
-            'books' => Buku::with(['penulis', 'penerbit', 'jenis'])->paginate(12),
+            'newBooks'   => Buku::with('penulis')->orderByDesc('created_at')->limit(10)->get(),
+            'recentAdds' => Buku::with(['penulis', 'penerbit', 'jenis'])->orderByDesc('created_at')->limit(10)->get(),
         ]);
     }
 
     public function create()
     {
         return view('admin.books.create', [
-            'categories' => Jenis::all(),
+            'penulisList'  => Penulis::all(),
+            'penerbitList' => Penerbit::all(),
+            'jenisList'    => Jenis::all(),
         ]);
     }
 
@@ -28,7 +33,7 @@ class BookManagementController extends Controller
         $validated = $request->validate([
             'isbn'             => ['required', 'string', 'max:30', 'unique:buku,isbn'],
             'judul'            => ['required', 'string', 'max:255'],
-            'cover'            => ['required', 'string', 'max:500'],
+            'cover'            => ['nullable', 'string', 'max:500'],
             'edisi'            => ['nullable', 'string', 'max:100'],
             'deskripsi_fisik'  => ['nullable', 'string', 'max:255'],
             'bahasa'           => ['nullable', 'string', 'max:50'],
@@ -39,8 +44,7 @@ class BookManagementController extends Controller
 
         Buku::create($validated);
 
-        return redirect()->route('admin.books.index')
-            ->with('success', 'Buku berhasil ditambahkan.');
+        return redirect()->route('admin.books.index')->with('success', true);
     }
 
     public function edit(string $isbn)
@@ -48,8 +52,10 @@ class BookManagementController extends Controller
         $book = Buku::findOrFail($isbn);
 
         return view('admin.books.edit', [
-            'book'       => $book,
-            'categories' => Jenis::all(),
+            'book'         => $book,
+            'penulisList'  => Penulis::all(),
+            'penerbitList' => Penerbit::all(),
+            'jenisList'    => Jenis::all(),
         ]);
     }
 
@@ -59,7 +65,7 @@ class BookManagementController extends Controller
 
         $validated = $request->validate([
             'judul'            => ['required', 'string', 'max:255'],
-            'cover'            => ['required', 'string', 'max:500'],
+            'cover'            => ['nullable', 'string', 'max:500'],
             'edisi'            => ['nullable', 'string', 'max:100'],
             'deskripsi_fisik'  => ['nullable', 'string', 'max:255'],
             'bahasa'           => ['nullable', 'string', 'max:50'],
@@ -71,8 +77,7 @@ class BookManagementController extends Controller
 
         $book->update($validated);
 
-        return redirect()->route('admin.books.index')
-            ->with('success', 'Data buku berhasil diperbarui.');
+        return redirect()->route('admin.books.index')->with('success', true);
     }
 
     public function destroy(string $isbn)
@@ -80,7 +85,6 @@ class BookManagementController extends Controller
         $book = Buku::findOrFail($isbn);
         $book->delete();
 
-        return redirect()->route('admin.books.index')
-            ->with('success', 'Buku berhasil dihapus.');
+        return redirect()->route('admin.books.index')->with('success', true);
     }
 }
