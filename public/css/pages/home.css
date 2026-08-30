@@ -25,7 +25,7 @@
 .svg-heading-placeholder { margin-bottom: var(--space-lg); }
 .svg-heading-placeholder img {
   max-width: 340px;
-  height: 48px;
+  height: 80    px;
   object-fit: contain;
 }
 

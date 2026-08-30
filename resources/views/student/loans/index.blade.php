@@ -13,7 +13,7 @@
 
   {{-- Page Heading SVG --}}
   <div class="svg-heading-placeholder" style="margin-bottom: 24px;">
-    <img src="{{ asset('svg/heading_your_loan.svg') }}" alt="Your Loan" style="height: 48px;">
+    <img src="{{ asset('svg/Your Loan.svg') }}" alt="Your Loan" style="height: 48px;">
   </div>
 
   {{-- Loan table card --}}

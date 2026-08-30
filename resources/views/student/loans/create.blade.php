@@ -1,7 +1,7 @@
 {{-- resources/views/student/loans/create.blade.php --}}
 @extends('layouts.app')
 
-@section('title', 'Pinjam Buku — e-LiBraRy')
+@section('title', 'Pinjam Buku')
 
 @push('styles')
 <link rel="stylesheet" href="{{ asset('css/pages/loan-form.css') }}">
@@ -13,7 +13,7 @@
 
   {{-- Page Heading SVG --}}
   <div class="svg-heading-placeholder" style="margin-bottom: 32px;">
-    <img src="{{ asset('svg/heading_loan_information.svg') }}" alt="Loan Information" style="height: 48px;">
+    <img src="{{ asset('svg/Loan Information.svg') }}" alt="Loan Information" style="height: 80px;">
   </div>
 
   {{-- Main card with Form + Book Preview --}}

@@ -9,8 +9,8 @@
 @section('content')
 <div class="admin-dashboard">
   {{-- SVG Heading: Dashboard --}}
-  <div class="svg-heading-placeholder" style="margin-bottom: 32px;">
-    <img src="{{ asset('svg/admin_icons/Dashboard.svg') }}" alt="Dashboard" height="48">
+  <div class="svg-heading-placeholder" style="width: 220px; height: 80px; margin-bottom: 20px; display: flex; align-items: center; justify-content: center;">
+    <img src="{{ asset('svg/admin_icons/Dashboard.svg') }}" alt="Dashboard" style="width: 100%; height: 100%; object-fit: contain;">
   </div>
 
   {{-- Stats Row --}}
@@ -18,10 +18,7 @@
     {{-- Card 1: Total Books --}}
     <div class="stat-card stat-card--primary">
       <div class="stat-card__icon">
-        <svg width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-          <path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"></path>
-          <path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"></path>
-        </svg>
+        <img src="{{ asset('svg/admin_icons/stats/books.svg') }}" alt="Books">
       </div>
       <div class="stat-card__label">Total Books</div>
       <div class="stat-card__number">{{ $totalBooks ?? 0 }}</div>
@@ -31,10 +28,7 @@
     {{-- Card 2: Active User --}}
     <div class="stat-card stat-card--default">
       <div class="stat-card__icon">
-        <svg width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-          <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path>
-          <circle cx="12" cy="7" r="4"></circle>
-        </svg>
+        <img src="{{ asset('svg/admin_icons/stats/user.svg') }}" alt="User">
       </div>
       <div class="stat-card__label">Active User</div>
       <div class="stat-card__number">{{ $activeUsers ?? 0 }}</div>
@@ -44,11 +38,7 @@
     {{-- Card 3: Overdue Books --}}
     <div class="stat-card stat-card--default">
       <div class="stat-card__icon">
-        <svg width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="#141DFE" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-          <circle cx="12" cy="12" r="10"></circle>
-          <line x1="12" y1="8" x2="12" y2="12"></line>
-          <line x1="12" y1="16" x2="12.01" y2="16"></line>
-        </svg>
+        <img src="{{ asset('svg/admin_icons/stats/overdue.svg') }}" alt="Overdue">
       </div>
       <div class="stat-card__label">Overdue Books</div>
       <div class="stat-card__number stat-card__number--highlight">{{ $overdueCount ?? 0 }}</div>
@@ -57,8 +47,8 @@
   </div>
 
   {{-- SVG Heading: Recent Loaner --}}
-  <div class="svg-heading-placeholder" style="margin-bottom: 24px;">
-    <img src="{{ asset('svg/admin_icons/Recent Loaner.svg') }}" alt="Recent Loaner" height="48">
+  <div class="svg-heading-placeholder" style="width: 220px; height: 80px; margin-bottom: 20px; display: flex; align-items: center; justify-content: center;">
+    <img src="{{ asset('svg/admin_icons/Recent Loaner.svg') }}" alt="Recent Loaner" style="width: 100%; height: 100%; object-fit: contain;">
   </div>
 
   {{-- Recent Loaner Table --}}
@@ -87,7 +77,10 @@
         <div class="recent-loaner-col-class">{{ $loan->anggota->kelas ?? '-' }}</div>
         <div class="recent-loaner-col-books">
           @if($loan->buku && $loan->buku->cover)
-            <img src="{{ asset('storage/' . $loan->buku->cover) }}" alt="{{ $loan->buku->judul }}" class="book-thumb" onerror="this.src='{{ asset('images/book-placeholder.png') }}'">
+            @php
+              $coverUrl = str_starts_with($loan->buku->cover, 'http') ? $loan->buku->cover : asset('storage/' . $loan->buku->cover);
+            @endphp
+            <img src="{{ $coverUrl }}" alt="{{ $loan->buku->judul }}" class="book-thumb" onerror="this.src='{{ asset('images/book-placeholder.png') }}'">
           @else
             <div class="book-thumb-placeholder">📖</div>
           @endif

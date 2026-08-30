@@ -60,6 +60,10 @@ class LoanController extends Controller
     {
         $user = auth()->guard('anggota')->user();
 
+        if (!$user) {
+            return redirect()->route('login');
+        }
+
         $loans = Peminjaman::with(['buku.penulis'])
             ->where('nis', $user->nis)
             ->orderByDesc('waktu_pengajuan')
