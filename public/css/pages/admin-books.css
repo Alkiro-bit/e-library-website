@@ -10,12 +10,43 @@
   display: flex;
   align-items: center;
   justify-content: flex-start;
-
 }
 .svg-heading-placeholder img {
   display: block;
   max-width: 100%;
   height: auto;
+}
+
+.svg-heading-placeholder--create {
+  margin: 32px 360px 24px;
+}
+.svg-heading-placeholder--create img {
+  height: 48px;
+}
+
+.svg-heading-placeholder--edit {
+  margin-bottom: 32px;
+}
+.svg-heading-placeholder--edit img {
+  height: 48px;
+}
+
+.svg-heading-placeholder--new-books {
+  padding: var(--space-xl) var(--space-lg);
+}
+.svg-heading-placeholder--new-books img {
+  height: 40px;
+}
+
+.svg-heading-placeholder--recently-added {
+  padding: 32px var(--space-lg) 24px;
+}
+.svg-heading-placeholder--recently-added img {
+  height: 47px;
+}
+
+.recently-added-table--index {
+  margin: 0 var(--space-lg) var(--space-lg);
 }
 
 /* ── Carousel (same as Home Page) ── */
@@ -125,6 +156,7 @@
 }
 
 .dropdown {
+  display: none;
   position: absolute;
   right: 0;
   top: 100%;

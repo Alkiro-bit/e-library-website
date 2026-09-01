@@ -10,9 +10,9 @@
 <div class="admin-books-page">
 
   {{-- SVG Heading --}}
-  <div class="svg-heading-placeholder" style="margin-bottom: 32px;">
+  <div class="svg-heading-placeholder svg-heading-placeholder--edit">
     <!-- TODO: user will insert heading_edit_book.svg manually -->
-    <img src="{{ asset('svg/heading_add_new_book.svg') }}" alt="Edit Book" style="height: 48px;">
+    <img src="{{ asset('svg/heading_add_new_book.svg') }}" alt="Edit Book">
   </div>
 
   <div class="book-form-card" x-data="{ preview: '{{ $book->cover ?? '' }}' }">

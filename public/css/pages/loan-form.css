@@ -6,6 +6,14 @@
   margin: 0 auto;
 }
 
+.svg-heading-placeholder--loan-create {
+  margin-bottom: 32px;
+}
+
+.svg-heading-placeholder--loan-create img {
+  height: 80px;
+}
+
 /* Main card */
 .loan-card {
   background: var(--color-bg);

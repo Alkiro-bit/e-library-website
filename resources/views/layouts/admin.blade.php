@@ -4,7 +4,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>@yield('title', 'Admin Dashboard') - e-LiBraRy</title>
+  <title>@yield('title', 'Admin Dashboard')</title>
   <link rel="icon" type="image/svg+xml" href="{{ asset('assets/logo.svg') }}">
 
   {{-- Google Fonts --}}

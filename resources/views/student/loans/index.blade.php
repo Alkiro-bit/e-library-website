@@ -12,8 +12,8 @@
 <div class="loan-status-page">
 
   {{-- Page Heading SVG --}}
-  <div class="svg-heading-placeholder" style="margin-bottom: 24px;">
-    <img src="{{ asset('svg/Your Loan.svg') }}" alt="Your Loan" style="height: 48px;">
+  <div class="svg-heading-placeholder svg-heading-placeholder--loan-status">
+    <img src="{{ asset('svg/Your Loan.svg') }}" alt="Your Loan">
   </div>
 
   {{-- Loan table card --}}
@@ -40,7 +40,7 @@
         {{-- Period column --}}
         <div class="loan-col-period loan-period-cell">
           @if($loan->status === 'menunggu')
-            <span style="color: var(--color-muted);">Menunggu persetujuan</span>
+            <span class="loan-status-waiting">Menunggu persetujuan</span>
           @elseif($loan->batas_waktu)
             {{ \Carbon\Carbon::parse($loan->waktu_pengajuan)->format('d M Y') }} - {{ \Carbon\Carbon::parse($loan->batas_waktu)->format('d M Y') }}
           @else

@@ -10,8 +10,8 @@
 <div class="admin-books-page">
 
   {{-- SVG Heading --}}
-  <div class="svg-heading-placeholder" style="margin: 32px 360px 24px;">
-    <img src="{{ asset('svg/admin_icons/manage-page/Add New Book.svg') }}" alt="Add New Book" style="height: 48px;">
+  <div class="svg-heading-placeholder svg-heading-placeholder--create">
+    <img src="{{ asset('svg/admin_icons/manage-page/Add New Book.svg') }}" alt="Add New Book">
   </div>
 
   <div class="book-form-card" x-data="{ preview: null }">

@@ -12,8 +12,8 @@
 <div class="loan-form-page">
 
   {{-- Page Heading SVG --}}
-  <div class="svg-heading-placeholder" style="margin-bottom: 32px;">
-    <img src="{{ asset('svg/Loan Information.svg') }}" alt="Loan Information" style="height: 80px;">
+  <div class="svg-heading-placeholder svg-heading-placeholder--loan-create">
+    <img src="{{ asset('svg/Loan Information.svg') }}" alt="Loan Information">
   </div>
 
   {{-- Main card with Form + Book Preview --}}

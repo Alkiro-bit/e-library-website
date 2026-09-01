@@ -10,8 +10,8 @@
 <div class="admin-books-page">
 
   {{-- SVG Heading: New Books Added --}}
-  <div class="svg-heading-placeholder" style="padding: 32px 24px 24px;">
-    <img src="{{ asset('svg/admin_icons/manage-page/New Books Added.svg') }}" alt="New Books Added" style="height: 40px;">
+  <div class="svg-heading-placeholder svg-heading-placeholder--new-books">
+    <img src="{{ asset('svg/admin_icons/manage-page/New Books Added.svg') }}" alt="New Books Added">
   </div>
 
   {{-- New Books Carousel --}}
@@ -24,12 +24,12 @@
   </div>
 
   {{-- SVG Heading: Recently Added --}}
-  <div class="svg-heading-placeholder" style="padding: 32px var(--space-lg) 24px;">
-    <img src="{{ asset('svg/admin_icons/manage-page/Recently Added.svg') }}" alt="Recently Added" style="height: 47px;">
+  <div class="svg-heading-placeholder svg-heading-placeholder--recently-added">
+    <img src="{{ asset('svg/admin_icons/manage-page/Recently Added.svg') }}" alt="Recently Added">
   </div>
 
   {{-- Recently Added Table --}}
-  <div class="recently-added-table" style="margin: 0 var(--space-lg) var(--space-lg);">
+  <div class="recently-added-table recently-added-table--index">
     <div class="recently-added-header">
       <div class="col-buku">Buku</div>
       <div class="col-by">By</div>
@@ -56,7 +56,7 @@
               <circle cx="19" cy="12" r="2"></circle>
             </svg>
           </button>
-          <div x-show="open" x-transition class="dropdown" style="display: none;">
+          <div x-show="open" x-transition class="dropdown">
             <a href="{{ route('admin.books.edit', $book->isbn) }}">Edit</a>
             <form method="POST" action="{{ route('admin.books.destroy', $book->isbn) }}" @submit.prevent="if(confirm('Delete this book?')) $el.submit()">
               @csrf

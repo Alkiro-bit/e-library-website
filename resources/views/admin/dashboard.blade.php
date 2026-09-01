@@ -9,8 +9,8 @@
 @section('content')
 <div class="admin-dashboard">
   {{-- SVG Heading: Dashboard --}}
-  <div class="svg-heading-placeholder" style="width: 220px; height: 80px; margin-bottom: 20px; display: flex; align-items: center; justify-content: center;">
-    <img src="{{ asset('svg/admin_icons/Dashboard.svg') }}" alt="Dashboard" style="width: 100%; height: 100%; object-fit: contain;">
+  <div class="svg-heading-placeholder svg-heading-placeholder--dashboard">
+    <img src="{{ asset('svg/admin_icons/Dashboard.svg') }}" alt="Dashboard">
   </div>
 
   {{-- Stats Row --}}
@@ -47,8 +47,8 @@
   </div>
 
   {{-- SVG Heading: Recent Loaner --}}
-  <div class="svg-heading-placeholder" style="width: 220px; height: 80px; margin-bottom: 20px; display: flex; align-items: center; justify-content: center;">
-    <img src="{{ asset('svg/admin_icons/Recent Loaner.svg') }}" alt="Recent Loaner" style="width: 100%; height: 100%; object-fit: contain;">
+  <div class="svg-heading-placeholder svg-heading-placeholder--recent-loaner">
+    <img src="{{ asset('svg/admin_icons/Recent Loaner.svg') }}" alt="Recent Loaner">
   </div>
 
   {{-- Recent Loaner Table --}}
@@ -100,7 +100,7 @@
               <circle cx="12" cy="19" r="2"></circle>
             </svg>
           </button>
-          <div x-show="open" x-transition class="dropdown-menu" style="display: none;">
+          <div x-show="open" x-transition class="dropdown-menu">
             <a href="{{ route('admin.loans.index') }}" class="dropdown-item">View Details</a>
           </div>
         </div>
