@@ -17,9 +17,20 @@
   {{-- New Books Carousel --}}
   <div class="carousel-wrapper" x-data="bookCarousel()" x-init="init()" @mouseenter="pause()" @mouseleave="resume()">
     <div class="carousel-track" x-ref="track" @wheel.prevent="scrollWheel($event)">
-      @foreach($newBooks->merge($newBooks)->merge($newBooks) as $book)
-        <img src="{{ $book->cover ?? asset('images/book-placeholder.png') }}" alt="{{ $book->judul }}">
-      @endforeach
+      @if($newBooks->isNotEmpty())
+        @php
+          $carouselList = $newBooks;
+          if ($carouselList->count() < 4) {
+            $carouselList = $carouselList->concat($newBooks)->concat($newBooks);
+          }
+          $displayItems = $carouselList->concat($carouselList)->concat($carouselList);
+        @endphp
+        @foreach($displayItems as $book)
+          <a href="{{ route('admin.books.edit', $book->isbn) }}" class="carousel-card">
+            <img src="{{ $book->cover ?? asset('images/book-placeholder.png') }}" alt="{{ $book->judul }}" loading="lazy">
+          </a>
+        @endforeach
+      @endif
     </div>
   </div>
 
@@ -169,7 +180,7 @@ function bookCarousel() {
       clearTimeout(this.wheelTimer);
       this.wheelTimer = setTimeout(() => {}, 1000);
     }
-  }
+  };
 }
 </script>
 @endpush

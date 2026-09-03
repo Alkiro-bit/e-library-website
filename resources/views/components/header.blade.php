@@ -11,11 +11,14 @@
     <nav class="header-nav">
       @php
         $activeSection = match(true) {
-            request()->routeIs('home')                 => 'home',
+            request()->routeIs('home')                      => 'home',
+            request()->routeIs('books.favorites')           => 'favorites',
             request()->routeIs('books.index', 'books.show') => 'books',
             request()->routeIs('loans.index', 'loans.create') => 'loans',
-            default                                    => null,
+            default                                         => null,
         };
+        $isSiswa = Auth::guard('anggota')->check();
+        $isPetugas = Auth::guard('pegawai')->check();
       @endphp
 
       <a href="{{ route('home') }}"
@@ -26,6 +29,12 @@
          class="nav-link {{ $activeSection === 'books' ? 'active' : '' }}">
         Books
       </a>
+      @if(!$isPetugas)
+        <a href="{{ route('books.favorites') }}"
+           class="nav-link {{ $activeSection === 'favorites' ? 'active' : '' }}">
+          Favorites
+        </a>
+      @endif
       <a href="{{ route('loans.index') }}"
          class="nav-link {{ $activeSection === 'loans' ? 'active' : '' }}">
         Loan
@@ -34,11 +43,6 @@
 
     {{-- Right: Login CTA or user greeting/logout --}}
     <div class="header-right">
-      @php
-        $isSiswa = Auth::guard('anggota')->check();
-        $isPetugas = Auth::guard('pegawai')->check();
-      @endphp
-
       @if($isSiswa || $isPetugas)
         <form action="{{ route('logout') }}" method="POST" class="d-inline">
           @csrf

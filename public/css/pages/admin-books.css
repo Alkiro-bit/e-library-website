@@ -3,6 +3,8 @@
 .admin-books-page {
   position: relative;
   z-index: 1;
+
+    padding: var(--space-xl) var(--space-lg);
 }
 
 /* SVG heading placeholder */
@@ -67,13 +69,21 @@
 }
 .carousel-track.is-dragging img { pointer-events: none; }
 .carousel-track::-webkit-scrollbar { display: none; }
-.carousel-track img {
+.carousel-card {
+  flex-shrink: 0;
   width: 180px;
   height: 270px;
-  object-fit: cover;
   border-radius: var(--radius-md);
+  overflow: hidden;
   box-shadow: var(--shadow-carousel);
-  flex-shrink: 0;
+  display: block;
+  transition: transform 0.2s;
+}
+.carousel-card:hover { transform: translateY(-4px); }
+.carousel-card img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
 }
 
 /* ── Recently Added Table ── */

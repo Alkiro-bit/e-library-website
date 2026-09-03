@@ -29,4 +29,11 @@ class BookController extends Controller
 
         return view('student.books.show', compact('book'));
     }
+
+    public function favorites()
+    {
+        $books = Buku::with(['penulis', 'jenis'])->get();
+
+        return view('student.books.favorites', compact('books'));
+    }
 }

@@ -24,6 +24,7 @@ Route::get('/books/{slug}', [BookController::class, 'show'])->name('books.show')
 
 // ── Student routes ────────────────────────────────────
 Route::middleware(['auth.role:siswa'])->prefix('')->group(function () {
+    Route::get('/favorites',     [BookController::class, 'favorites'])->name('books.favorites');
     Route::get('/borrow/{isbn}', [LoanController::class, 'create'])->name('loans.create');
     Route::post('/borrow',   [LoanController::class, 'store'])->name('loans.store');
     Route::get('/loans',     [LoanController::class, 'index'])->name('loans.index');
