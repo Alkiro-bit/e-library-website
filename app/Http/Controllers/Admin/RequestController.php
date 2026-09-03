@@ -58,7 +58,7 @@ class RequestController extends Controller
     {
         $loan = Peminjaman::findOrFail($id);
 
-        if (!in_array($loan->status, ['aktif', 'terlambat'])) {
+        if (!in_array($loan->status, ['menunggu_kembali', 'aktif', 'terlambat'])) {
             return back()->with('error', 'Buku tidak bisa dikembalikan.');
         }
 

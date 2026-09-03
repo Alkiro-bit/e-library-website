@@ -28,6 +28,8 @@ Route::middleware(['auth.role:siswa'])->prefix('')->group(function () {
     Route::get('/borrow/{isbn}', [LoanController::class, 'create'])->name('loans.create');
     Route::post('/borrow',   [LoanController::class, 'store'])->name('loans.store');
     Route::get('/loans',     [LoanController::class, 'index'])->name('loans.index');
+    Route::patch('/loans/{id}/return', [LoanController::class, 'requestReturn'])->name('loans.return');
+    Route::delete('/loans/{id}/cancel', [LoanController::class, 'cancel'])->name('loans.cancel');
 });
 
 // ── Admin routes ──────────────────────────────────────

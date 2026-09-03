@@ -71,4 +71,47 @@ class LoanController extends Controller
 
         return view('student.loans.index', compact('loans'));
     }
+
+    public function cancel(string $id)
+    {
+        $user = auth()->guard('anggota')->user();
+
+        $loan = Peminjaman::with('buku')
+            ->where('id_transaksi', $id)
+            ->where('nis', $user->nis)
+            ->firstOrFail();
+
+        if ($loan->status !== 'menunggu') {
+            return redirect()->route('loans.index')
+                ->with('error', 'Hanya peminjaman berstatus menunggu yang dapat dibatalkan.');
+        }
+
+        if ($loan->buku) {
+            $loan->buku->update(['tersedia' => true]);
+        }
+
+        $loan->delete();
+
+        return redirect()->route('loans.index')
+            ->with('success', 'Pengajuan peminjaman berhasil dibatalkan.');
+    }
+
+    public function requestReturn(string $id)
+    {
+        $user = auth()->guard('anggota')->user();
+
+        $loan = Peminjaman::where('id_transaksi', $id)
+            ->where('nis', $user->nis)
+            ->firstOrFail();
+
+        if (!in_array($loan->status, ['aktif', 'terlambat'])) {
+            return redirect()->route('loans.index')
+                ->with('error', 'Hanya buku yang sedang dipinjam yang dapat diajukan pengembalian.');
+        }
+
+        $loan->update(['status' => 'menunggu_kembali']);
+
+        return redirect()->route('loans.index')
+            ->with('success', 'Pengajuan pengembalian buku berhasil dikirim.');
+    }
 }

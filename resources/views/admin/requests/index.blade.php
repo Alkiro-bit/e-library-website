@@ -68,11 +68,11 @@
                     @method('PATCH')
                     <button type="submit" class="btn btn-danger btn-sm" onclick="return confirm('Tolak pengajuan ini?')">Tolak</button>
                   </form>
-                @elseif(in_array($request->status, ['aktif', 'terlambat']))
+                @elseif(in_array($request->status, ['menunggu_kembali', 'aktif', 'terlambat']))
                   <form action="{{ route('admin.requests.return', $request->id_transaksi) }}" method="POST" class="inline-form">
                     @csrf
                     @method('PATCH')
-                    <button type="submit" class="btn btn-primary btn-sm" onclick="return confirm('Tandai buku ini sebagai dikembalikan?')">Kembalikan</button>
+                    <button type="submit" class="btn btn-primary btn-sm" onclick="return confirm('Tandai buku ini sebagai dikembalikan?')">Konfirmasi Kembali</button>
                   </form>
                 @else
                   <span class="text-muted">—</span>
