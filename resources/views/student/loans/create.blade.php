@@ -77,11 +77,15 @@
 
   {{-- QR Code Modal (State 2) --}}
   @if($showQr ?? false)
-  <div x-data="{ step: 'qr' }" x-init="setTimeout(() => step = 'succeed', 3000)">
-
-    {{-- QR Modal --}}
-    <div x-show="step === 'qr'" class="modal-overlay">
+  <div x-data="{ open: true }" x-show="open" x-cloak>
+    <div class="modal-overlay">
       <div class="modal-card">
+        <a href="{{ route('loans.index') }}" class="modal-close-btn" aria-label="Close">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+            <line x1="18" y1="6" x2="6" y2="18"></line>
+            <line x1="6" y1="6" x2="18" y2="18"></line>
+          </svg>
+        </a>
         <h3 class="modal-heading-qr">Your Code :</h3>
         <div class="modal-qr-box">
           {!! $qr !!}
@@ -89,24 +93,7 @@
         <p class="modal-kode-unik">{{ $peminjaman->kode_unik }}</p>
       </div>
     </div>
-
-    {{-- Succeed Modal (State 3) --}}
-    <div x-show="step === 'succeed'" class="modal-overlay">
-      <div class="modal-card">
-        <div class="modal-checkmark">
-          <svg width="168" height="168" viewBox="0 0 168 168" fill="none" xmlns="http://www.w3.org/2000/svg">
-            <path d="M66.8492 126L26.9492 86.1L36.9242 76.125L66.8492 106.05L131.074 41.825L141.049 51.8L66.8492 126Z" fill="#141DFE"/>
-          </svg>
-        </div>
-        <h3 class="modal-succeed-title">Succeed!</h3>
-        <p class="modal-quote">
-          "A room without books is like a body without a soul."
-          <br><small>- Marcus Tullius Cicero</small>
-        </p>
-        <a href="{{ route('loans.index') }}" class="btn-modal-close">Close</a>
-      </div>
-    </div>
-
+  </div>
   @endif
 
 </div>
