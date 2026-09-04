@@ -14,7 +14,7 @@ class BookManagementController extends Controller
     public function index()
     {
         return view('admin.books.index', [
-            'newBooks'   => Buku::with('penulis')->orderByDesc('created_at')->limit(10)->get(),
+            'newBooks'   => Buku::with('penulis')->orderByDesc('created_at')->limit(8)->get(),
             'recentAdds' => Buku::with(['penulis', 'penerbit', 'jenis'])->orderByDesc('created_at')->limit(10)->get(),
         ]);
     }

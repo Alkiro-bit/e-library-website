@@ -15,7 +15,7 @@
   </div>
 
   {{-- New Books Carousel --}}
-  <div class="carousel-wrapper" x-data="bookCarousel()" x-init="init()" @mouseenter="pause()" @mouseleave="resume()">
+  <div class="carousel-wrapper" x-data="bookCarousel()" x-init="init()">
     <div class="carousel-track" x-ref="track" @wheel.prevent="scrollWheel($event)">
       @if($newBooks->isNotEmpty())
         @php
