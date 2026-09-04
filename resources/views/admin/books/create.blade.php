@@ -43,24 +43,19 @@
       {{-- Title --}}
       <div class="form-field">
         <label for="judul">Title</label>
-        <input class="form-input-pill" type="text" id="judul" name="judul" value="{{ old('judul') }}" placeholder="Insert" required>
+        <input class="form-input-pill" type="text" id="judul" name="judul" value="{{ old('judul') }}" placeholder="Insert book title..." required>
       </div>
 
       {{-- Author + Genre --}}
       <div class="form-row-2">
         <div>
-          <label for="id_penulis">Author</label>
-          <select class="form-input-pill" id="id_penulis" name="id_penulis" required>
-            <option value="" disabled selected>Insert</option>
-            @foreach($penulisList as $p)
-              <option value="{{ $p->id_penulis }}" {{ old('id_penulis') == $p->id_penulis ? 'selected' : '' }}>{{ $p->nama_penulis }}</option>
-            @endforeach
-          </select>
+          <label for="penulis">Author</label>
+          <input class="form-input-pill" type="text" id="penulis" name="penulis" value="{{ old('penulis') }}" placeholder="Insert author name..." required>
         </div>
         <div>
           <label for="id_jenis">Genre</label>
           <select class="form-input-pill" id="id_jenis" name="id_jenis" required>
-            <option value="" disabled selected>Insert</option>
+            <option value="" disabled selected>Choose book genre...</option>
             @foreach($jenisList as $j)
               <option value="{{ $j->id_jenis }}" {{ old('id_jenis') == $j->id_jenis ? 'selected' : '' }}>{{ $j->nama_jenis }}</option>
             @endforeach
@@ -72,16 +67,11 @@
       <div class="form-row-2">
         <div>
           <label for="edisi">Edition</label>
-          <input class="form-input-pill" type="text" id="edisi" name="edisi" value="{{ old('edisi') }}" placeholder="Insert">
+          <input class="form-input-pill" type="text" id="edisi" name="edisi" value="{{ old('edisi') }}" placeholder="Insert edition...">
         </div>
         <div>
-          <label for="id_penerbit">Publisher</label>
-          <select class="form-input-pill" id="id_penerbit" name="id_penerbit" required>
-            <option value="" disabled selected>Insert</option>
-            @foreach($penerbitList as $pn)
-              <option value="{{ $pn->id_penerbit }}" {{ old('id_penerbit') == $pn->id_penerbit ? 'selected' : '' }}>{{ $pn->nama_penerbit }}</option>
-            @endforeach
-          </select>
+          <label for="penerbit">Publisher</label>
+          <input class="form-input-pill" type="text" id="penerbit" name="penerbit" value="{{ old('penerbit') }}" placeholder="Insert publisher name..." required>
         </div>
       </div>
 
@@ -89,18 +79,18 @@
       <div class="form-row-2">
         <div>
           <label for="deskripsi_fisik">Physical Description</label>
-          <input class="form-input-pill" type="text" id="deskripsi_fisik" name="deskripsi_fisik" value="{{ old('deskripsi_fisik') }}" placeholder="Insert">
+          <input class="form-input-pill" type="text" id="deskripsi_fisik" name="deskripsi_fisik" value="{{ old('deskripsi_fisik') }}" placeholder="Insert physical description...">
         </div>
         <div>
           <label for="isbn">ISBN</label>
-          <input class="form-input-pill" type="text" id="isbn" name="isbn" value="{{ old('isbn') }}" placeholder="Insert" required>
+          <input class="form-input-pill" type="text" id="isbn" name="isbn" value="{{ old('isbn') }}" placeholder="Insert ISBN..." required>
         </div>
       </div>
 
       {{-- Language --}}
       <div class="form-field">
         <label for="bahasa">Language</label>
-        <input class="form-input-pill" type="text" id="bahasa" name="bahasa" value="{{ old('bahasa') }}" placeholder="Insert">
+        <input class="form-input-pill" type="text" id="bahasa" name="bahasa" value="{{ old('bahasa') }}" placeholder="Insert language...">
       </div>
 
       <button type="submit" class="btn-submit-book">Add Book</button>

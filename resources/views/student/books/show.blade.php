@@ -27,13 +27,13 @@
     {{-- Info card --}}
     <div class="book-detail-info">
       <h1 class="book-detail-title">{{ $book->judul }}</h1>
-      <p class="book-detail-author">{{ $book->penulis->nama_penulis }}</p>
+      <p class="book-detail-author">{{ $book->penulis }}</p>
 
       <span class="book-detail-chip">{{ $book->jenis->nama_jenis }}</span>
 
       <table class="book-meta-table">
         <tr><td>Edition</td><td>{{ $book->edisi }}</td></tr>
-        <tr><td>Publisher</td><td>{{ $book->penerbit->nama_penerbit }}</td></tr>
+        <tr><td>Publisher</td><td>{{ $book->penerbit }}</td></tr>
         <tr><td>Physical Description</td><td>{{ $book->deskripsi_fisik }}</td></tr>
         <tr><td>ISBN</td><td>{{ $book->isbn }}</td></tr>
         <tr><td>Subject</td><td>{{ $book->jenis->nama_jenis }}</td></tr>

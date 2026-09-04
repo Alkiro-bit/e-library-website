@@ -42,13 +42,13 @@
                class="favorites-book-thumb">
           <div>
             <div class="favorites-book-info-title">{{ $book->judul }}</div>
-            <div class="favorites-book-info-author">{{ $book->penulis->nama_penulis ?? '-' }}</div>
+            <div class="favorites-book-info-author">{{ $book->penulis ?? '-' }}</div>
           </div>
         </div>
 
         {{-- Author column --}}
         <div class="favorites-col-author favorites-author-cell">
-          {{ $book->penulis->nama_penulis ?? '-' }}
+          {{ $book->penulis ?? '-' }}
         </div>
 
         {{-- Subject column --}}

@@ -14,7 +14,7 @@ Notes:
 3. 
 - [x] Favorites Page 
 - [x] Loan Page: Hamburg / Dropdown Menu, with QR code & cancel loan options + modals
-- [ ] Profile Dropdown: Profile Pict, Name, NIS. and a Log Out CTA. 
+- [x] Profile Dropdown: Profile Pict, Name, NIS. and a Log Out CTA. 
 
 ### Admin: 
 
@@ -23,9 +23,9 @@ Notes:
 2. Verifikasi *Pengembalian Buku*, juga dilakukan melalui Scan QR Code yang sama. 
 
 *Books Page:* 
-- [ ] Carousell -> fix: infinite carousell & looping
-- [ ] Header -> refractor: Header “Recently Added” = “Books”
-- [ ] Book Table -> feat: Book pagination, max 10 books per pages. 
+- [x] Carousell -> fix: infinite carousell & looping
+- [x] Header -> refractor: Header “Recently Added” = “Books”
+- [x] Book Table -> feat: Book pagination, max 10 books per pages. 
 - [ ] Add New Book -> fix: Author & Publisher into a fillable string, *NOT A DROPDOWN*.
 
 *Requests Page*

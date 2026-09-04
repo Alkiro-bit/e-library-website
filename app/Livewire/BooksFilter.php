@@ -32,7 +32,7 @@ class BooksFilter extends Component
     #[Computed]
     public function books()
     {
-        return Buku::with(['penulis', 'penerbit', 'jenis'])
+        return Buku::with(['jenis'])
             ->search($this->search ?: null)
             ->byKategori($this->kategori !== 'semua' ? $this->kategori : null)
             ->paginate(12);

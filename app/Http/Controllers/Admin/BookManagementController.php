@@ -5,8 +5,6 @@ namespace App\Http\Controllers\Admin;
 use App\Http\Controllers\Controller;
 use App\Models\Buku;
 use App\Models\Jenis;
-use App\Models\Penulis;
-use App\Models\Penerbit;
 use Illuminate\Http\Request;
 
 class BookManagementController extends Controller
@@ -14,17 +12,15 @@ class BookManagementController extends Controller
     public function index()
     {
         return view('admin.books.index', [
-            'newBooks'   => Buku::with('penulis')->orderByDesc('created_at')->limit(8)->get(),
-            'recentAdds' => Buku::with(['penulis', 'penerbit', 'jenis'])->orderByDesc('created_at')->limit(10)->get(),
+            'newBooks'   => Buku::orderByDesc('created_at')->limit(8)->get(),
+            'recentAdds' => Buku::with(['jenis'])->orderByDesc('created_at')->paginate(10),
         ]);
     }
 
     public function create()
     {
         return view('admin.books.create', [
-            'penulisList'  => Penulis::all(),
-            'penerbitList' => Penerbit::all(),
-            'jenisList'    => Jenis::all(),
+            'jenisList' => Jenis::all(),
         ]);
     }
 
@@ -38,8 +34,8 @@ class BookManagementController extends Controller
             'deskripsi_fisik'  => ['nullable', 'string', 'max:255'],
             'bahasa'           => ['nullable', 'string', 'max:50'],
             'id_jenis'         => ['required', 'exists:jenis,id_jenis'],
-            'id_penulis'       => ['required', 'exists:penulis,id_penulis'],
-            'id_penerbit'      => ['required', 'exists:penerbit,id_penerbit'],
+            'penulis'          => ['required', 'string', 'max:255'],
+            'penerbit'         => ['required', 'string', 'max:255'],
         ]);
 
         Buku::create($validated);
@@ -52,10 +48,8 @@ class BookManagementController extends Controller
         $book = Buku::findOrFail($isbn);
 
         return view('admin.books.edit', [
-            'book'         => $book,
-            'penulisList'  => Penulis::all(),
-            'penerbitList' => Penerbit::all(),
-            'jenisList'    => Jenis::all(),
+            'book'      => $book,
+            'jenisList' => Jenis::all(),
         ]);
     }
 
@@ -70,8 +64,8 @@ class BookManagementController extends Controller
             'deskripsi_fisik'  => ['nullable', 'string', 'max:255'],
             'bahasa'           => ['nullable', 'string', 'max:50'],
             'id_jenis'         => ['required', 'exists:jenis,id_jenis'],
-            'id_penulis'       => ['required', 'exists:penulis,id_penulis'],
-            'id_penerbit'      => ['required', 'exists:penerbit,id_penerbit'],
+            'penulis'          => ['required', 'string', 'max:255'],
+            'penerbit'         => ['required', 'string', 'max:255'],
             'tersedia'         => ['boolean'],
         ]);
 

@@ -86,7 +86,7 @@
           @endif
           <div>
             <div class="book-title">{{ $loan->buku->judul ?? '-' }}</div>
-            <div class="book-author">{{ $loan->buku->penulis->nama_penulis ?? ($loan->buku->penulis->nama ?? '-') }}</div>
+            <div class="book-author">{{ $loan->buku->penulis ?? '-' }}</div>
           </div>
         </div>
         <div class="recent-loaner-col-status">

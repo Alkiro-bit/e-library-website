@@ -57,7 +57,7 @@
           <img src="{{ $loan->buku->cover }}" alt="{{ $loan->buku->judul }}" class="loan-book-thumb">
           <div>
             <div class="loan-book-info-title">{{ $loan->buku->judul }}</div>
-            <div class="loan-book-info-author">{{ $loan->buku->penulis->nama_penulis }}</div>
+            <div class="loan-book-info-author">{{ $loan->buku->penulis }}</div>
           </div>
         </div>
 

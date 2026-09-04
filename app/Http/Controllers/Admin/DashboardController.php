@@ -18,7 +18,7 @@ class DashboardController extends Controller
             'overdueCount'  => Peminjaman::where('status', 'terlambat')->count(),
             'newBooksMonth' => Buku::whereMonth('created_at', now()->month)->count(),
             'overdueMonth'  => Peminjaman::where('status', 'terlambat')->whereMonth('updated_at', now()->month)->count(),
-            'loans'         => Peminjaman::with(['anggota', 'buku.penulis'])
+            'loans'         => Peminjaman::with(['anggota', 'buku'])
                 ->whereIn('status', ['aktif', 'terlambat'])
                 ->orderBy('batas_waktu')
                 ->get(),

@@ -13,7 +13,7 @@ class LoanController extends Controller
 {
     public function create(string $isbn)
     {
-        $book = Buku::with(['penulis'])->findOrFail($isbn);
+        $book = Buku::findOrFail($isbn);
 
         if (!$book->tersedia) {
             return back()->with('error', 'Buku tidak tersedia untuk dipinjam.');
@@ -64,7 +64,7 @@ class LoanController extends Controller
             return redirect()->route('login');
         }
 
-        $loans = Peminjaman::with(['buku.penulis'])
+        $loans = Peminjaman::with(['buku'])
             ->where('nis', $user->nis)
             ->orderByDesc('waktu_pengajuan')
             ->get();

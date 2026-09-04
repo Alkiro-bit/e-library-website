@@ -91,7 +91,6 @@
   background: white;
   border-radius: var(--radius-lg);
   box-shadow: var(--shadow-card);
-  overflow: hidden;
   margin-top: var(--space-lg);
 }
 
@@ -106,6 +105,8 @@
   color: var(--color-muted);
   text-transform: uppercase;
   letter-spacing: 0.5px;
+  border-top-left-radius: var(--radius-lg);
+  border-top-right-radius: var(--radius-lg);
 }
 
 .recently-added-row {
@@ -116,7 +117,11 @@
   transition: background 0.15s ease;
   font-size: var(--text-md);
 }
-.recently-added-row:last-child { border-bottom: none; }
+.recently-added-row:last-child {
+  border-bottom: none;
+  border-bottom-left-radius: var(--radius-lg);
+  border-bottom-right-radius: var(--radius-lg);
+}
 .recently-added-row:hover { background: #FAFAFA; }
 
 /* Table column widths */
@@ -166,7 +171,6 @@
 }
 
 .dropdown {
-  display: none;
   position: absolute;
   right: 0;
   top: 100%;
@@ -428,4 +432,61 @@
     gap: 8px;
   }
   .col-menu { position: absolute; top: 20px; right: 24px; }
+}
+
+/* ── Pagination ── */
+.pagination-wrapper {
+  margin: var(--space-lg) 0;
+  display: flex;
+  justify-content: center;
+}
+
+.pagination-nav {
+  display: flex;
+  gap: 6px;
+  align-items: center;
+}
+
+.page-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 40px;
+  height: 40px;
+  padding: 0 12px;
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--color-border);
+  background: white;
+  color: var(--color-text);
+  font-size: var(--text-md);
+  font-weight: 500;
+  font-family: var(--font-base);
+  text-decoration: none;
+  transition: all 0.15s;
+  line-height: 1;
+}
+
+.page-btn:hover {
+  background: #F3F4F6;
+  border-color: var(--color-primary);
+  color: var(--color-primary);
+}
+
+.page-btn--active {
+  background: var(--color-primary);
+  border-color: var(--color-primary);
+  color: white;
+  pointer-events: none;
+}
+
+.page-btn--disabled {
+  color: var(--color-muted);
+  pointer-events: none;
+  background: #F9FAFB;
+  border-color: #E5E7EB;
+}
+
+@media (max-width: 768px) {
+  .pagination-nav { flex-wrap: wrap; justify-content: center; }
+  .page-btn { min-width: 36px; height: 36px; font-size: 13px; padding: 0 8px; }
 }

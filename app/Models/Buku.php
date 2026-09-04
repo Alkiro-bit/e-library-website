@@ -15,7 +15,7 @@ class Buku extends Model
 
     protected $fillable = [
         'isbn', 'judul', 'slug', 'cover', 'edisi', 'deskripsi_fisik',
-        'bahasa', 'tersedia', 'id_jenis', 'id_penulis', 'id_penerbit'
+        'bahasa', 'tersedia', 'id_jenis', 'penulis', 'penerbit'
     ];
 
     protected $casts = [
@@ -44,16 +44,6 @@ class Buku extends Model
         return $this->belongsTo(Jenis::class, 'id_jenis', 'id_jenis');
     }
 
-    public function penulis()
-    {
-        return $this->belongsTo(Penulis::class, 'id_penulis', 'id_penulis');
-    }
-
-    public function penerbit()
-    {
-        return $this->belongsTo(Penerbit::class, 'id_penerbit', 'id_penerbit');
-    }
-
     public function peminjaman()
     {
         return $this->hasMany(Peminjaman::class, 'isbn', 'isbn');
@@ -74,7 +64,7 @@ class Buku extends Model
         return $query->when($keyword, function ($q) use ($keyword) {
             $q->where('judul', 'LIKE', "%{$keyword}%")
               ->orWhere('isbn', 'LIKE', "%{$keyword}%")
-              ->orWhereHas('penulis', fn($p) => $p->where('nama_penulis', 'LIKE', "%{$keyword}%"));
+              ->orWhere('penulis', 'LIKE', "%{$keyword}%");
         });
     }
 }
