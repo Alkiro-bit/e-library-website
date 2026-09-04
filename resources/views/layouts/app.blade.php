@@ -33,9 +33,6 @@
 </head>
 <body>
 
-  {{-- Global Toast Notification --}}
-  <x-toast-notification />
-
   {{-- Page Loader --}}
   <x-loader />
 
@@ -50,5 +47,14 @@
   @stack('scripts')
 
   @livewireScripts
+  <script>
+    window.addEventListener('load', function() {
+      var loader = document.getElementById('pageLoader');
+      if (loader) {
+        loader.classList.add('is-hidden');
+        setTimeout(function() { loader.style.display = 'none'; }, 300);
+      }
+    });
+  </script>
 </body>
 </html>

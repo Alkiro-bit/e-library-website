@@ -25,8 +25,12 @@ class Anggota extends Authenticatable
         return $this->hasMany(Peminjaman::class, 'nis', 'nis');
     }
 
-    public function getPeminjamanAktifAttribute()
+    public function getInisialAttribute(): string
     {
-        return $this->peminjaman()->whereIn('status', ['aktif', 'menunggu'])->get();
+        $words = explode(' ', trim($this->nama_lengkap));
+        if (count($words) >= 2) {
+            return strtoupper(substr($words[0], 0, 1) . substr($words[1], 0, 1));
+        }
+        return strtoupper(substr($this->nama_lengkap, 0, 2));
     }
 }
