@@ -37,7 +37,7 @@
            x-cloak>
         {{-- Book column --}}
         <div class="favorites-col-book favorites-book-cell">
-          <img src="{{ $book->cover ?? asset('images/book-placeholder.png') }}"
+          <img src="{{ $book->cover_url }}"
                alt="{{ $book->judul }}"
                class="favorites-book-thumb">
           <div>

@@ -14,10 +14,26 @@
     <img src="{{ asset('svg/admin_icons/manage-page/Add New Book.svg') }}" alt="Add New Book">
   </div>
 
-  <div class="book-form-card" x-data="{ preview: null }">
+  <form method="POST" action="{{ route('admin.books.store') }}" enctype="multipart/form-data" class="book-form-card" x-data="{
+    preview: null,
+    dragOver: false,
+    handleDrop(event) {
+      const file = event.dataTransfer.files[0];
+      if (file && file.type.startsWith('image/')) {
+        this.preview = URL.createObjectURL(file);
+        this.$refs.file.files = event.dataTransfer.files;
+      }
+    }
+  }">
+
+    @csrf
 
     {{-- Left: Cover Upload --}}
-    <div class="cover-upload-area" @click="$refs.file.click()" @drop.prevent="handleDrop($event)" @dragover.prevent>
+    <div class="cover-upload-area" :class="{ 'is-dragover': dragOver }"
+         @click="$refs.file.click()"
+         @drop.prevent="handleDrop($event); dragOver = false"
+         @dragover.prevent="dragOver = true"
+         @dragleave.prevent="dragOver = false">
       <template x-if="!preview">
         <div class="cover-upload-placeholder">
           <!-- TODO: user will insert image icon SVG manually -->
@@ -31,12 +47,11 @@
         </div>
       </template>
       <img x-show="preview" :src="preview" alt="Cover preview">
-      <input type="file" x-ref="file" class="hidden" accept="image/*" @change="preview = URL.createObjectURL($event.target.files[0])">
+      <input type="file" x-ref="file" class="hidden" accept="image/*" name="cover_file" @change="preview = URL.createObjectURL($event.target.files[0]); dragOver = false">
     </div>
 
     {{-- Right: Form Fields --}}
-    <form method="POST" action="{{ route('admin.books.store') }}" enctype="multipart/form-data" class="form-fields">
-      @csrf
+    <div class="form-fields">
 
       <h2>Book Detail</h2>
 
@@ -94,7 +109,7 @@
       </div>
 
       <button type="submit" class="btn-submit-book">Add Book</button>
-    </form>
-  </div>
+    </div>
+  </form>
 </div>
 @endsection

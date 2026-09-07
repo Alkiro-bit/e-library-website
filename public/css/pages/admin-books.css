@@ -265,11 +265,45 @@
   position: relative;
 }
 .cover-upload-area:hover { background: #DDD; }
+.cover-upload-area.is-dragover {
+  background: #C8E0FF;
+  outline: 2px dashed var(--color-primary);
+  outline-offset: -8px;
+}
 .cover-upload-area img {
   width: 100%;
   height: 100%;
   object-fit: cover;
   border-radius: var(--radius-md);
+}
+
+/* Cover hover overlay (Edit only) */
+.cover-overlay {
+  position: absolute;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.55);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  color: white;
+  cursor: pointer;
+  opacity: 0;
+  transition: opacity 0.2s;
+  border-radius: var(--radius-md);
+}
+.cover-upload-area.has-cover:hover .cover-overlay {
+  opacity: 1;
+}
+.cover-overlay svg {
+  width: 36px;
+  height: 36px;
+}
+.cover-overlay span {
+  font-size: var(--text-md);
+  font-weight: 600;
+  letter-spacing: 0.3px;
 }
 .cover-upload-placeholder {
   text-align: center;

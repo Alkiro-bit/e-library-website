@@ -3,7 +3,7 @@
     @if ($paginator->onFirstPage())
       <span class="page-btn page-btn--disabled">&laquo;</span>
     @else
-      <a href="{{ $paginator->previousPageUrl() }}" class="page-btn">&laquo;</a>
+      <button type="button" wire:click="previousPage" wire:loading.attr="disabled" class="page-btn">&laquo;</button>
     @endif
 
     @foreach ($elements as $element)
@@ -16,14 +16,14 @@
           @if ($page == $paginator->currentPage())
             <span class="page-btn page-btn--active">{{ $page }}</span>
           @else
-            <a href="{{ $url }}" class="page-btn">{{ $page }}</a>
+            <button type="button" wire:click="gotoPage({{ $page }})" class="page-btn">{{ $page }}</button>
           @endif
         @endforeach
       @endif
     @endforeach
 
     @if ($paginator->hasMorePages())
-      <a href="{{ $paginator->nextPageUrl() }}" class="page-btn">&raquo;</a>
+      <button type="button" wire:click="nextPage" wire:loading.attr="disabled" class="page-btn">&raquo;</button>
     @else
       <span class="page-btn page-btn--disabled">&raquo;</span>
     @endif

@@ -15,10 +15,27 @@
     <img src="{{ asset('svg/heading_add_new_book.svg') }}" alt="Edit Book">
   </div>
 
-  <div class="book-form-card" x-data="{ preview: '{{ $book->cover ?? '' }}' }">
+  <form method="POST" action="{{ route('admin.books.update', $book->isbn) }}" enctype="multipart/form-data" class="book-form-card" x-data="{
+    preview: '{{ $book->cover_url }}',
+    dragOver: false,
+    handleDrop(event) {
+      const file = event.dataTransfer.files[0];
+      if (file && file.type.startsWith('image/')) {
+        this.preview = URL.createObjectURL(file);
+        this.$refs.file.files = event.dataTransfer.files;
+      }
+    }
+  }">
+
+    @csrf
+    @method('PUT')
 
     {{-- Left: Cover Upload --}}
-    <div class="cover-upload-area" @click="$refs.file.click()" @drop.prevent="handleDrop($event)" @dragover.prevent>
+    <div class="cover-upload-area" :class="{ 'has-cover': preview, 'is-dragover': dragOver }"
+         @click="$refs.file.click()"
+         @drop.prevent="handleDrop($event); dragOver = false"
+         @dragover.prevent="dragOver = true"
+         @dragleave.prevent="dragOver = false">
       <template x-if="!preview">
         <div class="cover-upload-placeholder">
           <!-- TODO: user will insert image icon SVG manually -->
@@ -32,13 +49,21 @@
         </div>
       </template>
       <img x-show="preview" :src="preview" alt="Cover preview">
-      <input type="file" x-ref="file" class="hidden" accept="image/*" @change="preview = URL.createObjectURL($event.target.files[0])">
+
+      {{-- Hover overlay (Edit only) --}}
+      <div class="cover-overlay" x-show="preview" @click.stop="$refs.file.click()">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z"></path>
+          <circle cx="12" cy="13" r="4"></circle>
+        </svg>
+        <span>Replace Cover</span>
+      </div>
+
+      <input type="file" x-ref="file" class="hidden" accept="image/*" name="cover_file" @change="preview = URL.createObjectURL($event.target.files[0]); dragOver = false">
     </div>
 
     {{-- Right: Form Fields --}}
-    <form method="POST" action="{{ route('admin.books.update', $book->isbn) }}" enctype="multipart/form-data" class="form-fields">
-      @csrf
-      @method('PUT')
+    <div class="form-fields">
 
       <h2>Book Detail</h2>
 
@@ -96,7 +121,23 @@
       </div>
 
       <button type="submit" class="btn-submit-book">Save Changes</button>
-    </form>
-  </div>
+    </div>
+  </form>
 </div>
+
+{{-- Success Modal --}}
+@if(session('book_added'))
+  <x-success-modal
+    :show="true"
+    title="Buku berhasil ditambahkan!"
+    message="Anda sekarang dapat mengedit detail buku atau menutup pesan ini."
+    :closeUrl="route('admin.books.edit', $book->isbn)" />
+@elseif(session('book_updated'))
+  <x-success-modal
+    :show="true"
+    title="Buku berhasil diperbarui!"
+    message="Perubahan telah disimpan."
+    :closeUrl="route('admin.books.edit', $book->isbn)" />
+@endif
+
 @endsection

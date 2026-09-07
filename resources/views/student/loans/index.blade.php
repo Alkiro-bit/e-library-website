@@ -54,7 +54,7 @@
       <div class="loan-table-row">
         {{-- Book column --}}
         <div class="loan-col-book loan-book-cell">
-          <img src="{{ $loan->buku->cover }}" alt="{{ $loan->buku->judul }}" class="loan-book-thumb">
+          <img src="{{ $loan->buku->cover_url }}" alt="{{ $loan->buku->judul }}" class="loan-book-thumb">
           <div>
             <div class="loan-book-info-title">{{ $loan->buku->judul }}</div>
             <div class="loan-book-info-author">{{ $loan->buku->penulis }}</div>

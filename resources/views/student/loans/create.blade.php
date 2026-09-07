@@ -68,7 +68,7 @@
 
     {{-- Book preview side --}}
     <div class="loan-book-side">
-      <img src="{{ $book->cover }}" alt="{{ $book->judul }}" class="loan-book-cover">
+      <img src="{{ $book->cover_url }}" alt="{{ $book->judul }}" class="loan-book-cover">
       <h3 class="loan-book-title">{{ $book->judul }}</h3>
       <p class="loan-book-author">{{ $book->penulis }}</p>
     </div>

@@ -24,9 +24,8 @@ Notes:
 
 *Books Page:* 
 - [x] Carousell -> fix: infinite carousell & looping
-- [x] Header -> refractor: Header “Recently Added” = “Books”
 - [x] Book Table -> feat: Book pagination, max 10 books per pages. 
-- [ ] Add New Book -> fix: Author & Publisher into a fillable string, *NOT A DROPDOWN*.
+- [x] Add New Book -> fix: Author & Publisher into a fillable string, *NOT A DROPDOWN*.
 
 *Requests Page*
 - [ ] Page Design -> Header, Searchbar, Table + Pagination, and floating bar.  

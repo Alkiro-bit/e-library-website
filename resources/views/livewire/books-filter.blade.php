@@ -36,10 +36,15 @@
   {{-- Book grid --}}
   <div class="book-grid" wire:loading.class="is-loading" wire:target="search, kategori">
     @forelse($this->books as $book)
-      <x-book-grid-card :book="$book" :key="$book['isbn']" />
+      <x-book-grid-card :book="$book" wire:key="book-{{ $book->isbn }}" />
     @empty
       <p class="empty-state">No books found.</p>
     @endforelse
+  </div>
+
+  {{-- Pagination --}}
+  <div class="pagination-wrapper">
+    {{ $this->books->links('vendor.pagination.custom') }}
   </div>
 
 </div>

@@ -22,6 +22,8 @@ class Buku extends Model
         'tersedia' => 'boolean',
     ];
 
+    protected $appends = ['cover_url'];
+
     protected static function boot()
     {
         parent::boot();
@@ -66,5 +68,16 @@ class Buku extends Model
               ->orWhere('isbn', 'LIKE', "%{$keyword}%")
               ->orWhere('penulis', 'LIKE', "%{$keyword}%");
         });
+    }
+
+    public function getCoverUrlAttribute(): string
+    {
+        if (empty($this->cover)) {
+            return asset('images/book-placeholder.png');
+        }
+        if (str_starts_with($this->cover, 'http')) {
+            return $this->cover;
+        }
+        return asset('storage/' . $this->cover);
     }
 }

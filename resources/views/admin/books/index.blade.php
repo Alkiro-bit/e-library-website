@@ -27,7 +27,7 @@
         @endphp
         @foreach($displayItems as $book)
           <a href="{{ route('admin.books.edit', $book->isbn) }}" class="carousel-card">
-            <img src="{{ $book->cover ?? asset('images/book-placeholder.png') }}" alt="{{ $book->judul }}" loading="lazy">
+            <img src="{{ $book->cover_url }}" alt="{{ $book->judul }}" loading="lazy">
           </a>
         @endforeach
       @endif
@@ -53,7 +53,7 @@
     @forelse($recentAdds as $book)
       <div class="recently-added-row">
         <div class="col-buku">
-          <img src="{{ $book->cover ?? asset('images/book-placeholder.png') }}" alt="{{ $book->judul }}" class="book-thumb">
+          <img src="{{ $book->cover_url }}" alt="{{ $book->judul }}" class="book-thumb">
           <div>
             <div class="book-title">{{ $book->judul }}</div>
             <div class="book-author">{{ $book->penulis ?? '-' }}</div>
@@ -116,18 +116,12 @@
 </div>
 
 {{-- Success Modal --}}
-@if(session('success'))
-  <div class="success-modal-overlay" x-data="{ show: true }" x-show="show" x-cloak>
-    <div class="success-modal-card">
-      <!-- TODO: user will insert checkmark SVG manually -->
-      <svg class="checkmark" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-        <path d="M20 6L9 17l-5-5"></path>
-      </svg>
-      <h2>Succeed!</h2>
-      <p class="quote">"A room without books is like a body without a soul."<br>- Marcus Tullius Cicero</p>
-      <a href="{{ route('admin.books.index') }}" class="btn-close">Close</a>
-    </div>
-  </div>
+@if(session('book_deleted'))
+  <x-success-modal
+    :show="true"
+    title="Buku berhasil dihapus!"
+    message="Buku telah dihapus dari katalog."
+    :closeUrl="route('admin.books.index')" />
 @endif
 
 @endsection

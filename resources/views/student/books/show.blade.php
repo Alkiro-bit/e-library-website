@@ -21,7 +21,7 @@
 
     {{-- Cover --}}
     <div class="book-detail-cover">
-      <img src="{{ $book->cover }}" alt="{{ $book->judul }}">
+      <img src="{{ $book->cover_url }}" alt="{{ $book->judul }}">
     </div>
 
     {{-- Info card --}}

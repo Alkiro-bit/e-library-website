@@ -76,11 +76,8 @@
         <div class="recent-loaner-col-name">{{ $loan->anggota->nama_lengkap ?? '-' }}</div>
         <div class="recent-loaner-col-class">{{ $loan->anggota->kelas ?? '-' }}</div>
         <div class="recent-loaner-col-books">
-          @if($loan->buku && $loan->buku->cover)
-            @php
-              $coverUrl = str_starts_with($loan->buku->cover, 'http') ? $loan->buku->cover : asset('storage/' . $loan->buku->cover);
-            @endphp
-            <img src="{{ $coverUrl }}" alt="{{ $loan->buku->judul }}" class="book-thumb" onerror="this.src='{{ asset('images/book-placeholder.png') }}'">
+          @if($loan->buku)
+            <img src="{{ $loan->buku->cover_url }}" alt="{{ $loan->buku->judul }}" class="book-thumb">
           @else
             <div class="book-thumb-placeholder">📖</div>
           @endif

@@ -35,7 +35,8 @@ class BooksFilter extends Component
         return Buku::with(['jenis'])
             ->search($this->search ?: null)
             ->byKategori($this->kategori !== 'semua' ? $this->kategori : null)
-            ->paginate(12);
+            ->paginate(8)
+            ->withQueryString();
     }
 
     public function render()
