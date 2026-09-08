@@ -91,6 +91,7 @@
           {!! $qr !!}
         </div>
         <p class="modal-kode-unik">{{ $peminjaman->kode_unik }}</p>
+        <p class="modal-kode-expire">Berlaku sampai: <strong>{{ $peminjaman->kode_unik_expires_at->format('d M Y H:i') }}</strong> WIB (24 jam)</p>
       </div>
     </div>
   </div>

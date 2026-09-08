@@ -11,6 +11,7 @@ use App\Http\Controllers\Student\LoanController;
 use App\Http\Controllers\Admin\DashboardController;
 use App\Http\Controllers\Admin\BookManagementController;
 use App\Http\Controllers\Admin\RequestController;
+use App\Http\Controllers\Admin\LoanVerificationController;
 
 // ── Auth ──────────────────────────────────────────────
 Route::get('/login',  [LoginController::class, 'showForm'])->name('login');
@@ -48,4 +49,10 @@ Route::middleware(['auth.role:petugas'])->prefix('admin')->name('admin.')->group
     Route::patch('/requests/{id}/approve',[RequestController::class, 'approve'])->name('requests.approve');
     Route::patch('/requests/{id}/reject', [RequestController::class, 'reject'])->name('requests.reject');
     Route::patch('/requests/{id}/return', [RequestController::class, 'return'])->name('requests.return');
+
+    Route::post('/loans/verify-kode',          [LoanVerificationController::class, 'verify'])->name('loans.verify');
+    Route::get('/loans/by-transaksi/{id}',     [LoanVerificationController::class, 'byTransaksi'])->name('loans.byTransaksi');
+    Route::post('/loans/{id}/approve-via-kode',[LoanVerificationController::class, 'approve'])->name('loans.approveKode');
+    Route::post('/loans/{id}/reject-via-kode', [LoanVerificationController::class, 'reject'])->name('loans.rejectKode');
+    Route::post('/loans/{id}/return-via-kode', [LoanVerificationController::class, 'confirmReturn'])->name('loans.returnKode');
 });
