@@ -10,14 +10,29 @@ class RequestController extends Controller
 {
     public function __construct(private LoanVerificationService $service) {}
 
-    public function index()
+    public function index(\Illuminate\Http\Request $request)
     {
-        $requests = Peminjaman::with(['anggota', 'buku'])
-            ->orderByDesc('waktu_pengajuan')
-            ->paginate(10);
+        $query = Peminjaman::with(['anggota', 'buku']);
+
+        // Filter by status if provided and not 'all'
+        if ($request->filled('status') && $request->status !== 'all') {
+            $query->where('status', $request->status);
+        }
+
+        // Filter by period (sorting order by waktu_pengajuan)
+        $period = $request->get('period', 'newest');
+        if ($period === 'oldest') {
+            $query->orderBy('waktu_pengajuan', 'asc');
+        } else {
+            $query->orderBy('waktu_pengajuan', 'desc');
+        }
+
+        $requests = $query->paginate(10)->withQueryString();
 
         return view('admin.requests.index', [
-            'requests' => $requests,
+            'requests'      => $requests,
+            'currentPeriod' => $period,
+            'currentStatus' => $request->get('status', 'all'),
         ]);
     }
 

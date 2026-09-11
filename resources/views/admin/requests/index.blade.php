@@ -28,10 +28,55 @@
     <table class="requests-table">
       <thead>
         <tr>
-          <th>User</th>
-          <th>Book</th>
-          <th>Period</th>
-          <th>Status</th>
+          <th style="width: 25%;">User</th>
+          <th style="width: 30%;">Book</th>
+          <th style="width: 25%;">
+            <div class="th-filter-wrapper" x-data="{ open: false }">
+              <button type="button" class="th-filter-btn" @click="open = !open" @click.outside="open = false">
+                <span>Period</span>
+                <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 9l6 6 6-6"/></svg>
+              </button>
+              <div class="th-filter-dropdown" x-show="open" x-cloak x-transition>
+                <a href="{{ request()->fullUrlWithQuery(['period' => 'newest']) }}" class="th-filter-item {{ ($currentPeriod ?? 'newest') === 'newest' ? 'active' : '' }}">
+                  Newest
+                </a>
+                <a href="{{ request()->fullUrlWithQuery(['period' => 'oldest']) }}" class="th-filter-item {{ ($currentPeriod ?? '') === 'oldest' ? 'active' : '' }}">
+                  Oldest
+                </a>
+              </div>
+            </div>
+          </th>
+          <th style="width: 15%;">
+            <div class="th-filter-wrapper" x-data="{ open: false }">
+              <button type="button" class="th-filter-btn" @click="open = !open" @click.outside="open = false">
+                <span>Status</span>
+                <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 9l6 6 6-6"/></svg>
+              </button>
+              <div class="th-filter-dropdown" x-show="open" x-cloak x-transition>
+                <a href="{{ request()->fullUrlWithQuery(['status' => 'all']) }}" class="th-filter-item {{ ($currentStatus ?? 'all') === 'all' ? 'active' : '' }}">
+                  All Status
+                </a>
+                <a href="{{ request()->fullUrlWithQuery(['status' => 'menunggu']) }}" class="th-filter-item {{ ($currentStatus ?? '') === 'menunggu' ? 'active' : '' }}">
+                  Pending
+                </a>
+                <a href="{{ request()->fullUrlWithQuery(['status' => 'aktif']) }}" class="th-filter-item {{ ($currentStatus ?? '') === 'aktif' ? 'active' : '' }}">
+                  Loaning
+                </a>
+                <a href="{{ request()->fullUrlWithQuery(['status' => 'terlambat']) }}" class="th-filter-item {{ ($currentStatus ?? '') === 'terlambat' ? 'active' : '' }}">
+                  Overdue
+                </a>
+                <a href="{{ request()->fullUrlWithQuery(['status' => 'menunggu_kembali']) }}" class="th-filter-item {{ ($currentStatus ?? '') === 'menunggu_kembali' ? 'active' : '' }}">
+                  Return Requested
+                </a>
+                <a href="{{ request()->fullUrlWithQuery(['status' => 'dikembalikan']) }}" class="th-filter-item {{ ($currentStatus ?? '') === 'dikembalikan' ? 'active' : '' }}">
+                  Returned
+                </a>
+                <a href="{{ request()->fullUrlWithQuery(['status' => 'ditolak']) }}" class="th-filter-item {{ ($currentStatus ?? '') === 'ditolak' ? 'active' : '' }}">
+                  Rejected
+                </a>
+              </div>
+            </div>
+          </th>
           <th style="width: 50px;"></th>
         </tr>
       </thead>
@@ -43,7 +88,7 @@
               'aktif' => ['label' => 'Loaning', 'bg' => '#FFF3E0', 'color' => '#FF8400'],
               'terlambat' => ['label' => 'Overdue', 'bg' => '#FFEBEE', 'color' => '#FF0034'],
               'menunggu_kembali' => ['label' => 'Return Requested', 'bg' => '#F3E5F5', 'color' => '#8B5CF6'],
-              'dikembalikan' => ['label' => 'Returned', 'bg' => '#E8F5E9', 'color' => '#00C853'],
+              'dikembalikan' => ['label' => 'Returned', 'bg' => '#F3F4F6', 'color' => '#6B7280'],
               'ditolak' => ['label' => 'Rejected', 'bg' => '#FFEBEE', 'color' => '#B71C1C'],
               'disetujui' => ['label' => 'Approved', 'bg' => '#E8F5E9', 'color' => '#00C853'],
             ];
@@ -96,8 +141,8 @@
             </td>
           </tr>
         @empty
-          <tr>
-            <td colspan="5" class="text-center">No loan requests found.</td>
+          <tr class="empty-row">
+            <td colspan="5" class="text-center empty-state-cell">No loan requests found.</td>
           </tr>
         @endforelse
       </tbody>
