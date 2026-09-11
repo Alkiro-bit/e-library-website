@@ -29,7 +29,7 @@
     @csrf
 
     {{-- Left: Cover Upload --}}
-    <div class="cover-upload-area" :class="{ 'is-dragover': dragOver }"
+    <div class="cover-upload-area" :class="{ 'has-cover': preview, 'is-dragover': dragOver }"
          @click="$refs.file.click()"
          @drop.prevent="handleDrop($event); dragOver = false"
          @dragover.prevent="dragOver = true"

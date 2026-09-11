@@ -11,8 +11,7 @@
 
   {{-- SVG Heading --}}
   <div class="svg-heading-placeholder svg-heading-placeholder--edit">
-    <!-- TODO: user will insert heading_edit_book.svg manually -->
-    <img src="{{ asset('svg/heading_add_new_book.svg') }}" alt="Edit Book">
+    <img src="{{ asset('svg/Book Details.svg') }}" alt="Book Detail">
   </div>
 
   <form method="POST" action="{{ route('admin.books.update', $book->isbn) }}" enctype="multipart/form-data" class="book-form-card" x-data="{

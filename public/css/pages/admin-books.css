@@ -20,14 +20,16 @@
 }
 
 .svg-heading-placeholder--create {
-  margin: 32px 360px 24px;
+  max-width: 1100px;
+  margin: 32px auto 24px;
 }
 .svg-heading-placeholder--create img {
   height: 48px;
 }
 
 .svg-heading-placeholder--edit {
-  margin-bottom: 32px;
+  max-width: 1100px;
+  margin: 32px auto 24px;
 }
 .svg-heading-placeholder--edit img {
   height: 48px;
@@ -265,6 +267,9 @@
   position: relative;
 }
 .cover-upload-area:hover { background: #DDD; }
+.cover-upload-area.has-cover {
+  background: transparent;
+}
 .cover-upload-area.is-dragover {
   background: #C8E0FF;
   outline: 2px dashed var(--color-primary);
