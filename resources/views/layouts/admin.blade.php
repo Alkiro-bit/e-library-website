@@ -27,6 +27,7 @@
   <script defer src="https://cdn.jsdelivr.net/npm/alpinejs@3.x.x/dist/cdn.min.js"></script>
 </head>
 <body>
+  <img src="{{ asset('svg/Background Layer.svg') }}" class="global-page-bg" alt="" aria-hidden="true">
 
   {{-- Global Toast Notification --}}
   <x-toast-notification />

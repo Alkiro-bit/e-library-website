@@ -12,11 +12,14 @@
   display: flex;
   align-items: center;
   justify-content: flex-start;
+  margin-bottom: var(--space-lg);
+
 }
 .svg-heading-placeholder img {
   display: block;
   max-width: 100%;
-  height: auto;
+  height: 48px;
+
 }
 
 .svg-heading-placeholder--create {

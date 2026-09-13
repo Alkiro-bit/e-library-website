@@ -67,7 +67,7 @@ class LoanController extends Controller
         $loans = Peminjaman::with(['buku'])
             ->where('nis', $user->nis)
             ->orderByDesc('waktu_pengajuan')
-            ->get();
+            ->paginate(10);
 
         return view('student.loans.index', compact('loans'));
     }

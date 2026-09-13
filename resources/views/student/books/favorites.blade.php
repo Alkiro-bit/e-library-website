@@ -72,5 +72,30 @@
 
   </div>
 
+  {{-- Pagination --}}
+  <div class="pagination-wrapper">
+    <nav class="pagination-nav">
+      @if($books->onFirstPage())
+        <span class="page-btn page-btn--disabled">&laquo;</span>
+      @else
+        <a href="{{ $books->previousPageUrl() }}" class="page-btn">&laquo;</a>
+      @endif
+
+      @for($i = 1; $i <= $books->lastPage(); $i++)
+        @if($i == $books->currentPage())
+          <span class="page-btn page-btn--active">{{ $i }}</span>
+        @else
+          <a href="{{ $books->url($i) }}" class="page-btn">{{ $i }}</a>
+        @endif
+      @endfor
+
+      @if($books->hasMorePages())
+        <a href="{{ $books->nextPageUrl() }}" class="page-btn">&raquo;</a>
+      @else
+        <span class="page-btn page-btn--disabled">&raquo;</span>
+      @endif
+    </nav>
+  </div>
+
 </div>
 @endsection

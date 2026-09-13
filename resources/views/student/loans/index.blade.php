@@ -141,6 +141,31 @@
     @endforelse
   </div>
 
+  {{-- Pagination --}}
+  <div class="pagination-wrapper">
+    <nav class="pagination-nav">
+      @if($loans->onFirstPage())
+        <span class="page-btn page-btn--disabled">&laquo;</span>
+      @else
+        <a href="{{ $loans->previousPageUrl() }}" class="page-btn">&laquo;</a>
+      @endif
+
+      @for($i = 1; $i <= $loans->lastPage(); $i++)
+        @if($i == $loans->currentPage())
+          <span class="page-btn page-btn--active">{{ $i }}</span>
+        @else
+          <a href="{{ $loans->url($i) }}" class="page-btn">{{ $i }}</a>
+        @endif
+      @endfor
+
+      @if($loans->hasMorePages())
+        <a href="{{ $loans->nextPageUrl() }}" class="page-btn">&raquo;</a>
+      @else
+        <span class="page-btn page-btn--disabled">&raquo;</span>
+      @endif
+    </nav>
+  </div>
+
   {{-- Modal 1: QR Code Modal --}}
   <div x-show="showQrModal" x-cloak class="modal-overlay" @keydown.escape.window="showQrModal = false">
     <div class="modal-card" @click.outside="showQrModal = false">

@@ -3,7 +3,29 @@
 /* ── Google Font ── */
 @import url('https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&display=swap');
 
-/* ── CSS Variables ── */
+/* ── Global Page Background Layer ── */
+body {
+  position: relative;
+  overflow-x: hidden;
+}
+
+.global-page-bg {
+  position: fixed;
+  top: -250px;
+  right: -200px;
+  width: 860px;
+  height: 1080px;
+  pointer-events: none;
+  z-index: 0;
+  transform: rotate(-54deg);
+  transform-origin: center;
+  opacity: 0.50;
+}
+
+main, .app-header {
+  position: relative;
+  z-index: 1;
+}
 :root {
   /* Colors */
   --color-primary:    #141DFE;

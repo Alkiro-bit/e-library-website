@@ -32,7 +32,7 @@ class BookController extends Controller
 
     public function favorites()
     {
-        $books = Buku::with(['jenis'])->get();
+        $books = Buku::with(['jenis'])->paginate(10);
 
         return view('student.books.favorites', compact('books'));
     }
