@@ -44,7 +44,15 @@
 
   {{-- Pagination --}}
   <div class="pagination-wrapper">
-    {{ $this->books->links('vendor.pagination.custom') }}
+    @if($this->books->hasPages())
+      {{ $this->books->links('vendor.pagination.custom') }}
+    @else
+      <nav class="pagination-nav">
+        <span class="page-btn page-btn--disabled">&laquo;</span>
+        <span class="page-btn page-btn--active">1</span>
+        <span class="page-btn page-btn--disabled">&raquo;</span>
+      </nav>
+    @endif
   </div>
 
 </div>
