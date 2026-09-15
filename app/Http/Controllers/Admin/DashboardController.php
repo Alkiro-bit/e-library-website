@@ -6,11 +6,21 @@ use App\Http\Controllers\Controller;
 use App\Models\Buku;
 use App\Models\Peminjaman;
 use App\Models\Anggota;
+use Illuminate\Http\Request;
 
 class DashboardController extends Controller
 {
-    public function index()
+    public function index(Request $request)
     {
+        $loanQuery = Peminjaman::with(['anggota', 'buku']);
+
+        if ($request->filled('status') && $request->status !== 'all') {
+            $loanQuery->where('status', $request->status);
+        }
+
+        $period = $request->get('period', 'newest');
+        $loanQuery->orderBy('waktu_pengajuan', $period === 'oldest' ? 'asc' : 'desc');
+
         return view('admin.dashboard', [
             'totalBooks'    => Buku::count(),
             'activeUsers'   => Anggota::count(), // assuming all members active
@@ -18,10 +28,9 @@ class DashboardController extends Controller
             'overdueCount'  => Peminjaman::where('status', 'terlambat')->count(),
             'newBooksMonth' => Buku::whereMonth('created_at', now()->month)->count(),
             'overdueMonth'  => Peminjaman::where('status', 'terlambat')->whereMonth('updated_at', now()->month)->count(),
-            'loans'         => Peminjaman::with(['anggota', 'buku'])
-                ->whereIn('status', ['aktif', 'terlambat'])
-                ->orderBy('batas_waktu')
-                ->get(),
+            'loans'         => $loanQuery->paginate(10)->withQueryString(),
+            'currentPeriod' => $period,
+            'currentStatus' => $request->get('status', 'all'),
         ]);
     }
 }

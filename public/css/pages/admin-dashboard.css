@@ -8,6 +8,14 @@
   z-index: 1;
 }
 
+.dashboard-loans-table-wrapper {
+  min-height: 480px;
+}
+
+.dashboard-loans-table .menu-item {
+  text-decoration: none;
+}
+
 .svg-heading-placeholder {
   display: flex;
   align-items: center;
