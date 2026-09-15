@@ -54,7 +54,6 @@
   display: flex;
   gap: var(--space-lg);
   flex-wrap: nowrap;
-  overflow-x: auto;
   padding-bottom: var(--space-md);
 }
 
@@ -63,7 +62,7 @@
   display: flex;
   flex-direction: column;
   align-items: center;
-  width: 180px;
+  width: 200px;
   flex-shrink: 0;
   cursor: pointer;
   text-decoration: none;
@@ -75,8 +74,8 @@
 }
 .category-folder__visual {
   position: relative;
-  width: 160px;
-  height: 140px;
+  width: 180px;
+  height: 125px;
 }
 .category-folder__back,
 .category-folder__front {
@@ -87,7 +86,7 @@
 }
 .category-folder__back {
   z-index: 1;
-  width: 114px;
+  width: 135px;
   top: 10px;
   left: 50%;
   transform: translateX(-50%);
@@ -95,34 +94,57 @@
 .category-folder__covers {
   position: absolute;
   z-index: 2;
-  top: 2px;
-  left: 50%;
-  transform: translateX(-50%);
-  display: flex;
-  gap: 4px;
+  inset: 0;
+  pointer-events: none;
 }
 .category-folder__cover {
+  position: absolute;
+  top: 0;
+  left: 50%;
   width: 50px;
   height: 74px;
   border-radius: 4px;
   object-fit: cover;
 }
-.category-folder__cover--0 { transform: rotate(-8deg) translateY(5px); }
-.category-folder__cover--1 { transform: rotate(0deg); }
-.category-folder__cover--2 { transform: rotate(8deg) translateY(5px); }
+.category-folder__cover--0 {
+  z-index: 3;
+  top: 8px;
+  width: 50px;
+  height: 74px;
+  transform: translateX(-50%) translateX(-8px) rotate(-10deg);
+}
+.category-folder__cover--1 {
+  z-index: 2;
+  top: 3px;
+  width: 62px;
+  height: 92px;
+  transform: translateX(-50%) translateX(9px) rotate(3deg);
+}
+.category-folder__cover--2 {
+  z-index: 1;
+  top: -10px;
+  width: 74px;
+  height: 110px;
+  transform: translateX(-50%) translateX(27px) rotate(4deg);
+}
 .category-folder__front {
   z-index: 3;
-  width: 138px;
-  left: calc(50% - 4px);
-  bottom: 44px;
+  width: 164px;
+  left: calc(50% - 6px);
+  bottom: 10px;
   transform: translateX(-50%);
 }
-.category-folder:hover .category-folder__cover--0 { transform: rotate(-11deg) translateY(2px); }
-.category-folder:hover .category-folder__cover--2 { transform: rotate(11deg) translateY(2px); }
+.category-folder:hover .category-folder__cover--0 {
+  transform: translateX(-50%) translateX(-10px) rotate(-13deg) translateY(-3px);
+}
+.category-folder:hover .category-folder__cover--2 {
+  transform: translateX(-50%) translateX(29px) rotate(14deg) translateY(-3px);
+}
 
 .category-folder__name {
-  margin-top: 10px;
-  font-size: var(--text-md);
+font-family: var(--font-heading);
+  margin-top: 4px;
+  font-size: var(--text-lg);
   font-weight: 400;
   color: var(--color-text);
   text-align: center;

@@ -101,6 +101,10 @@ class BookManagementController extends Controller
     public function destroy(string $isbn)
     {
         $book = Buku::findOrFail($isbn);
+        
+        // Delete associated loan records first to avoid foreign key constraint error
+        $book->peminjaman()->delete();
+
         $this->imageService->delete($book->cover);
         $book->delete();
 
